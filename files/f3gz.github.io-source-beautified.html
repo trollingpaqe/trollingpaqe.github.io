@@ -1,0 +1,3659 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>F3GZ Finder</title>
+    <link rel="icon" type="image/png" href="https://img.icons8.com/fluent-systems-regular/1200/f3-key.jpg">
+    <meta name="theme-color" content="#0b0e14">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --panel: #141b27;
+        --panel2: #1c2737;
+        --line: #2b394d;
+        --text: #f4f7fc;
+        --muted: #9eabc0;
+        --accent: #83b3ff
+      }
+
+      * {
+        box-sizing: border-box
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 15px "DM Sans", system-ui, Arial, sans-serif
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit
+      }
+
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel2);
+        color: var(--text);
+        padding: 10px 14px
+      }
+
+      button:hover {
+        border-color: var(--accent)
+      }
+
+      button.primary {
+        background: var(--accent);
+        color: #07111f;
+        border: 0;
+        font-weight: 700
+      }
+
+      button.danger {
+        color: #ff9ba5
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        background: #0e141e;
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 11px;
+        outline: none
+      }
+
+      textarea {
+        min-height: 85px;
+        resize: vertical
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--accent)
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: #0b0e14ee;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        padding: 13px 4%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: 850
+      }
+
+      .logo span {
+        color: var(--accent)
+      }
+
+      nav {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap
+      }
+
+      main {
+        max-width: 1150px;
+        margin: auto;
+        padding: 22px 4% 65px
+      }
+
+      .hero {
+        padding: 20px 0
+      }
+
+      .hero h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        margin: 0 0 7px
+      }
+
+      .hero p,
+      .muted {
+        color: var(--muted)
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 17px;
+        margin: 14px 0
+      }
+
+      .row {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap
+      }
+
+      .row>* {
+        flex: 1
+      }
+
+      .row .fit {
+        flex: 0 0 auto
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+        gap: 14px
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden
+      }
+
+      .thumb {
+        height: 120px;
+        background: linear-gradient(135deg, #263e60, #121a27);
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        font-size: 34px
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover
+      }
+
+      .cardbody {
+        padding: 14px
+      }
+
+      .card h3 {
+        margin: 7px 0
+      }
+
+      .badge {
+        display: inline-block;
+        background: #263951;
+        color: #c8ddff;
+        border-radius: 20px;
+        padding: 4px 8px;
+        font-size: 11px;
+        margin-right: 4px
+      }
+
+      .section {
+        display: none
+      }
+
+      .section.active {
+        display: block
+      }
+
+      .field {
+        margin: 10px 0
+      }
+
+      .field label {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 6px
+      }
+
+      .status,
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 8px
+      }
+
+      .empty {
+        text-align: center;
+        padding: 28px;
+        color: var(--muted)
+      }
+
+      .notice {
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 13px;
+        margin: 10px 0;
+        background: #101722
+      }
+
+      .pinned {
+        border-color: #b18b4d
+      }
+
+      .item {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .item:last-child {
+        border: 0
+      }
+
+      .chatbox {
+        height: 300px;
+        overflow: auto;
+        background: #0d131d;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 12px
+      }
+
+      .chatmsg {
+        padding: 8px 0;
+        border-bottom: 1px solid #253144;
+        overflow-wrap: anywhere
+      }
+
+      .chatmsg strong {
+        color: var(--accent)
+      }
+
+      .hidden {
+        display: none !important
+      }
+
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 24px;
+        border-top: 1px solid var(--line)
+      }
+
+      /* CREATED BY F3GZ  */
+      .thumb {
+        height: 155px;
+        border-bottom: 1px solid var(--line);
+        overflow: hidden
+      }
+
+      .cardbody {
+        padding: 17px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0
+      }
+
+      .category-tags {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 5px;
+        margin: 0 0 10px;
+        min-width: 0
+      }
+
+      .cardbody h3 {
+        margin: 0 0 10px;
+        line-height: 1.25;
+        overflow-wrap: anywhere
+      }
+
+      .cardbody .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        width: max-content;
+        max-width: 100%;
+        padding: 3px 8px;
+        margin: 0;
+        border-radius: 999px;
+        font-size: 10px;
+        line-height: 1.25;
+        white-space: nowrap
+      }
+
+      .cardbody .badge:before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: .9;
+        flex: 0 0 5px
+      }
+
+      .cardbody>p {
+        margin: 0 0 15px;
+        line-height: 1.45;
+        max-height: 3.0em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow-wrap: anywhere
+      }
+
+      /* CREATED BY F3GZ  */
+      .chat-panel {
+        min-height: calc(100svh - 300px);
+        display: flex;
+        flex-direction: column
+      }
+
+      #chatRoom {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0
+      }
+
+      #chatRoom.hidden {
+        display: none
+      }
+
+      .chatbox {
+        height: auto;
+        min-height: 50svh;
+        max-height: calc(100svh - 390px);
+        flex: 1
+      }
+
+      .chatmsg {
+        user-select: text;
+        -webkit-user-select: text
+      }
+
+      .copy-name {
+        border: 0;
+        background: transparent;
+        color: var(--accent);
+        padding: 0;
+        font-weight: 750;
+        border-radius: 0;
+        text-align: left
+      }
+
+      .copy-name:active {
+        opacity: .65
+      }
+
+      .chatmsg .copy-hint {
+        font-size: 11px;
+        color: var(--muted);
+        margin-left: 6px
+      }
+
+      .online-panel {
+        margin-top: 14px
+      }
+
+      .online-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px
+      }
+
+      .online-head h2 {
+        margin: 0;
+        font-size: 18px
+      }
+
+      .online-count {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap
+      }
+
+      .online-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 9px
+      }
+
+      .online-user {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: #0e141e
+      }
+
+      .online-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #39d98a;
+        box-shadow: 0 0 10px #39d98a66;
+        flex: 0 0 9px
+      }
+
+      .online-user-name {
+        font-weight: 700;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+      }
+
+      .online-user-meta {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px
+      }
+
+      body[data-theme="black"] {
+        --bg: #050505;
+        --panel: #101010;
+        --panel2: #1b1b1b;
+        --line: #343434;
+        --text: #f5f5f5;
+        --muted: #a8a8a8;
+        --accent: #f0f0f0
+      }
+
+      body[data-theme="blue"] {
+        --bg: #0b0e14;
+        --panel: #141b27;
+        --panel2: #1c2737;
+        --line: #343b49;
+        --text: #f4f7fc;
+        --muted: #9eabc0;
+        --accent: #e34b55
+      }
+
+      @media(max-width:620px) {
+        header {
+          align-items: center;
+          flex-direction: row;
+          gap: 8px;
+          padding: 10px 3%
+        }
+
+        .logo {
+          font-size: 17px;
+          flex: 0 0 auto
+        }
+
+        nav {
+          width: auto;
+          flex: 1;
+          min-width: 0;
+          display: flex;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          white-space: nowrap;
+          scrollbar-width: none
+        }
+
+        nav::-webkit-scrollbar {
+          display: none
+        }
+
+        nav button {
+          flex: 0 0 auto;
+          padding: 9px 10px;
+          font-size: 12px
+        }
+
+        main {
+          padding-top: 10px
+        }
+
+        .row>* {
+          flex-basis: 100%
+        }
+
+        .row .fit {
+          flex: 1
+        }
+      }
+
+      /* CREATED BY F3GZ  */
+      :root {
+        --accent: #e34b55
+      }
+
+      body {
+        background: var(--bg)
+      }
+
+      nav button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px
+      }
+
+      nav svg,
+      .icon-btn svg,
+      .profile-chip svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round
+      }
+
+      .icon-btn {
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+        display: grid;
+        place-items: center
+      }
+
+      .profile-chip {
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 8px
+      }
+
+      .account-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: #05070bdc;
+        backdrop-filter: blur(9px);
+        display: grid;
+        place-items: center;
+        padding: 18px
+      }
+
+      .account-card {
+        width: min(440px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: 0 25px 90px #0009
+      }
+
+      .account-card h2 {
+        margin: 22px 0 8px
+      }
+
+      .account-card input {
+        margin: 7px 0
+      }
+
+      .wide {
+        width: 100%;
+        margin-top: 10px
+      }
+
+      .quiet-link {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        width: 100%;
+        margin-top: 14px
+      }
+
+      .quiet-link:hover {
+        color: var(--text)
+      }
+
+      .admin-nav {
+        border-color: #a93c45 !important;
+        color: #ff9ba5 !important;
+        width: 42px;
+        height: 42px;
+        padding: 10px;
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 42px
+      }
+
+      .admin-nav svg {
+        width: 20px;
+        height: 20px
+      }
+
+      .admin-extra {
+        border-top: 1px solid var(--line);
+        margin-top: 18px;
+        padding-top: 15px
+      }
+
+      @media(max-width:800px) {
+        nav {
+          gap: 5px
+        }
+
+        nav button {
+          font-size: 12px
+        }
+      }
+
+      /* CREATED BY F3GZ  */
+      /* CREATED BY F3GZ  */
+      /* CREATED BY F3GZ  */
+      /* CREATED BY F3GZ  */
+      .post-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px
+      }
+
+      .post-actions button,
+      .reaction-btn {
+        font-size: 13px;
+        padding: 8px 11px
+      }
+
+      .reaction-strip {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 9px
+      }
+
+      .reaction-btn.active {
+        border-color: var(--accent);
+        background: #2b3545
+      }
+
+      .comments-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #05070bdc;
+        display: grid;
+        place-items: center;
+        padding: 14px
+      }
+
+      .comments-card {
+        width: min(620px, 100%);
+        max-height: min(85svh, 760px);
+        display: flex;
+        flex-direction: column;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 25px 90px #000b
+      }
+
+      .comments-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 17px;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .comments-list {
+        padding: 12px 16px;
+        overflow: auto;
+        flex: 1;
+        min-height: 120px
+      }
+
+      .comment {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere
+      }
+
+      .comment-compose {
+        padding: 12px 16px;
+        border-top: 1px solid var(--line)
+      }
+
+      .comment-compose .row {
+        align-items: stretch
+      }
+
+      .comment-compose textarea {
+        min-height: 55px
+      }
+
+      .admin-edit {
+        margin-top: 8px
+      }
+
+      .edit-site-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: #05070bdc;
+        display: grid;
+        place-items: center;
+        padding: 14px
+      }
+
+      .edit-site-card {
+        width: min(600px, 100%);
+        max-height: 90svh;
+        overflow: auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 25px 90px #000b
+      }
+
+      .edit-site-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px
+      }
+
+      .edit-site-card .field {
+        margin: 12px 0
+      }
+
+      .edit-site-card .field input[type=checkbox] {
+        width: auto
+      }
+
+      /* CREATED BY F3GZ — aligned server cards and announcement author identity */
+      #sites {
+        align-items: stretch
+      }
+
+      .card {
+        height: 100%;
+        display: flex;
+        flex-direction: column
+      }
+
+      .cardbody {
+        flex: 1;
+        display: flex;
+        flex-direction: column
+      }
+
+      .cardbody>p {
+        min-height: 2.9em;
+        max-height: 2.9em
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        align-items: stretch;
+        margin-top: auto
+      }
+
+      .card-actions button {
+        min-width: 0;
+        flex: 1;
+        padding: 11px 9px;
+        font-size: 13px
+      }
+
+      .card-actions .fav-btn {
+        flex: 0 0 44px
+      }
+
+      .card .small {
+        margin-top: 10px
+      }
+
+      .announcement-author {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 12px 0 15px
+      }
+
+      .announcement-avatar {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #252d3b;
+        border: 1px solid #465166
+      }
+
+      .announcement-avatar-fallback {
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 17px
+      }
+
+      .announcement-author-name {
+        font-weight: 800;
+        font-family: Manrope, sans-serif
+      }
+
+      .announcement-author-role {
+        display: inline-flex;
+        margin-left: 7px;
+        padding: 3px 7px;
+        border-radius: 20px;
+        background: rgba(227, 75, 85, .14);
+        color: #ff9da4;
+        font-size: 9px;
+        font-weight: 850;
+        letter-spacing: .1em
+      }
+
+      .announcement-meta {
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 3px
+      }
+
+      .announcement-title {
+        margin: 8px 0 !important
+      }
+
+      .announcement-body {
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap
+      }
+
+      .profile-preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: #0e141e;
+        margin: 12px 0
+      }
+
+      .profile-preview img {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #263144;
+        border: 1px solid var(--line)
+      }
+
+      .profile-preview strong {
+        display: block
+      }
+
+      .profile-preview small {
+        color: var(--muted)
+      }
+
+      /* CREATED BY F3GZ — modern directory hero and typography */
+      body {
+        font-family: "DM Sans", system-ui, Arial, sans-serif;
+        letter-spacing: -.01em
+      }
+
+      h1,
+      h2,
+      h3,
+      .logo,
+      .hero-title {
+        font-family: "Manrope", "DM Sans", system-ui, sans-serif;
+        letter-spacing: -.035em
+      }
+
+      .hero-modern {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        margin: 10px 0 22px;
+        padding: clamp(28px, 6vw, 58px) clamp(20px, 4vw, 42px);
+        border: 1px solid rgba(227, 75, 85, .22);
+        border-radius: 22px;
+        background: radial-gradient(ellipse at 82% 12%, rgba(227, 75, 85, .19), transparent 42%), linear-gradient(135deg, #171d2a 0%, #101620 55%, #17131b 100%);
+        box-shadow: 0 18px 55px rgba(0, 0, 0, .18)
+      }
+
+      .hero-modern:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 260px;
+        height: 260px;
+        right: -95px;
+        bottom: -165px;
+        border: 1px solid rgba(227, 75, 85, .22);
+        border-radius: 50%;
+        box-shadow: 0 0 0 28px rgba(227, 75, 85, .035), 0 0 0 58px rgba(227, 75, 85, .025)
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 17px;
+        padding: 7px 11px;
+        border: 1px solid rgba(227, 75, 85, .3);
+        border-radius: 999px;
+        background: rgba(227, 75, 85, .09);
+        color: #ff9da4;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .16em
+      }
+
+      .hero-live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #f06b73;
+        box-shadow: 0 0 12px #f06b73
+      }
+
+      .hero-title {
+        max-width: 780px;
+        margin: 0 !important;
+        font-size: clamp(34px, 6.8vw, 62px) !important;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -.06em !important
+      }
+
+      .hero-title span {
+        display: block;
+        background: linear-gradient(95deg, #fff 5%, #ff9da4 55%, #e34b55 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent
+      }
+
+      .hero-modern .hero-subtitle {
+        max-width: 560px;
+        margin: 17px 0 0;
+        color: #aeb9ca;
+        font-size: clamp(14px, 2vw, 17px);
+        line-height: 1.65
+      }
+
+      @media(max-width:620px) {
+        .hero-modern {
+          padding: 28px 20px;
+          border-radius: 17px
+        }
+
+        .hero-title {
+          font-size: clamp(34px, 10vw, 48px) !important
+        }
+      }
+
+      /* CREATED BY F3GZ — admin console page navigation */
+      .admin-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        background: linear-gradient(120deg, #191e2a, #121720);
+        border-color: rgba(227, 75, 85, .25)
+      }
+
+      .admin-eyebrow {
+        display: block;
+        color: #ff929a;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .17em
+      }
+
+      .admin-welcome {
+        padding: 18px 2px 8px
+      }
+
+      .admin-welcome h2 {
+        font-size: clamp(22px, 4vw, 30px);
+        margin: 8px 0 5px
+      }
+
+      .admin-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 13px;
+        margin: 14px 0 22px
+      }
+
+      .admin-tile {
+        min-width: 0;
+        min-height: 165px;
+        text-align: left;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 9px;
+        border-radius: 16px;
+        background: linear-gradient(145deg, #192231, #111721);
+        border: 1px solid #303b4d;
+        transition: transform .18s, border-color .18s, box-shadow .18s
+      }
+
+      .admin-tile:hover {
+        transform: translateY(-3px);
+        border-color: #e34b55;
+        box-shadow: 0 12px 30px #0004
+      }
+
+      .admin-tile-icon {
+        width: 37px;
+        height: 37px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: rgba(227, 75, 85, .13);
+        color: #ff9da4;
+        font-size: 23px;
+        font-weight: 700
+      }
+
+      .admin-tile strong {
+        font: 700 16px Manrope, sans-serif
+      }
+
+      .admin-tile small {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.45
+      }
+
+      .admin-tile-arrow {
+        margin-top: auto;
+        color: #ff9da4;
+        font-size: 12px;
+        font-weight: 700
+      }
+
+      .admin-page-head {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 10px 0 16px
+      }
+
+      .admin-page-head>div {
+        min-width: 0
+      }
+
+      .admin-page-head h2 {
+        margin: 4px 0 0;
+        font: 800 clamp(22px, 4vw, 30px) Manrope, sans-serif
+      }
+
+      .admin-page-head>button {
+        flex: 0 0 auto
+      }
+
+      @media(max-width:700px) {
+        .admin-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .admin-tile {
+          min-height: 155px;
+          padding: 14px
+        }
+      }
+
+      @media(max-width:390px) {
+        .admin-grid {
+          grid-template-columns: 1fr
+        }
+
+        .admin-tile {
+          min-height: 130px
+        }
+      }
+
+      /* CREATED BY F3GZ — compact discovery controls and lightweight action buttons */
+      .directory-tools {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(125px, 190px) 44px minmax(105px, 125px);
+        gap: 9px;
+        align-items: center;
+        margin: 4px 0 24px;
+        padding: 0;
+        background: transparent;
+        border: 0
+      }
+
+      .directory-tools input {
+        min-width: 0;
+        height: 48px;
+        border-radius: 13px;
+        padding: 0 16px;
+        background: #111823;
+        border-color: #30394a;
+        font-size: 15px
+      }
+
+      .directory-tools select {
+        height: 48px;
+        min-width: 0;
+        border-radius: 13px;
+        background: #111823
+      }
+
+      .directory-tools .favorites-icon {
+        height: 46px;
+        width: 44px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        color: #ffb6bb;
+        border-radius: 13px;
+        background: #171d28;
+        border-color: #343d4d
+      }
+
+      .directory-tools .favorites-icon:hover {
+        background: #28202a;
+        border-color: #e34b55
+      }
+
+      .card-actions {
+        gap: 6px
+      }
+
+      .card-actions button {
+        padding: 8px 7px;
+        font-size: 12px;
+        border-radius: 9px;
+        line-height: 1.2;
+        min-height: 36px
+      }
+
+      .card-actions .fav-btn {
+        flex: 0 0 38px;
+        padding: 6px;
+        font-size: 19px
+      }
+
+      #f3gzToastHost {
+        position: fixed;
+        z-index: 9999;
+        top: 14px;
+        left: 14px;
+        width: min(360px, calc(100vw - 28px));
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none
+      }
+
+      .f3gz-toast {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 15px;
+        border: 1px solid #45404a;
+        border-left: 3px solid #e34b55;
+        border-radius: 12px;
+        background: rgba(18, 22, 31, .97);
+        color: #f7f8fb;
+        box-shadow: 0 12px 35px #0008;
+        font-size: 13px;
+        font-weight: 650;
+        animation: f3gzToastIn .22s ease-out;
+        backdrop-filter: blur(12px)
+      }
+
+      .f3gz-toast-mark {
+        width: 23px;
+        height: 23px;
+        flex: 0 0 23px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #e34b5524;
+        color: #ff9da4
+      }
+
+      .f3gz-toast.out {
+        animation: f3gzToastOut .2s ease-in forwards
+      }
+
+      @keyframes f3gzToastIn {
+        from {
+          opacity: 0;
+          transform: translateX(-12px)
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0)
+        }
+      }
+
+      @keyframes f3gzToastOut {
+        to {
+          opacity: 0;
+          transform: translateX(-12px)
+        }
+      }
+
+      @media(max-width:620px) {
+        .directory-tools {
+          grid-template-columns: minmax(0, 1fr) 44px;
+          gap: 8px
+        }
+
+        .directory-tools input {
+          grid-column: 1/-1
+        }
+
+        .directory-tools select {
+          grid-column: 1;
+          grid-row: 2
+        }
+
+        .directory-tools .favorites-icon {
+          grid-column: 2;
+          grid-row: 2
+        }
+
+        .directory-tools .all-channels-btn {
+          grid-column: 1/-1;
+          grid-row: 3
+        }
+
+        .card-actions button {
+          font-size: 11px;
+          padding: 8px 5px
+        }
+      }
+
+      .all-channels-btn {
+        white-space: nowrap;
+        min-height: 44px
+      }
+
+      .directory-tools button.is-active {
+        border-color: var(--accent);
+        background: rgba(227, 75, 85, .16);
+        color: #ffd5d8
+      }
+
+      .permission-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 9px
+      }
+
+      .permission-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #0e141e
+      }
+
+      .permission-option input {
+        width: auto;
+        flex: 0 0 auto
+      }
+
+      .f3gz-dialog-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: #05070bdc;
+        backdrop-filter: blur(8px);
+        display: grid;
+        place-items: center;
+        padding: 16px
+      }
+
+      .f3gz-dialog {
+        width: min(440px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 25px 90px #000b
+      }
+
+      .f3gz-dialog h3 {
+        margin: 0 0 9px
+      }
+
+      .f3gz-dialog p {
+        color: var(--muted);
+        line-height: 1.5
+      }
+
+      .f3gz-dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 18px
+      }
+
+      .rank-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .rank-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 800
+      }
+
+      @media(max-width:480px) {
+        .rank-row {
+          align-items: flex-start;
+          flex-direction: column
+        }
+
+        .f3gz-dialog-actions button {
+          flex: 1
+        }
+      }
+
+      /* MEMBER PROFILES */
+      .online-user {
+        cursor: pointer;
+        transition: border-color .15s, transform .15s
+      }
+
+      .online-user:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px)
+      }
+
+      .online-user-name {
+        color: var(--text)
+      }
+
+      .profile-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        background: #05070bdc;
+        display: grid;
+        place-items: center;
+        padding: 14px
+      }
+
+      .profile-card {
+        width: min(560px, 100%);
+        max-height: 90svh;
+        overflow: auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 25px 90px #000b
+      }
+
+      .profile-banner {
+        height: 130px;
+        background: linear-gradient(135deg, #263e60, #121a27);
+        background-size: cover;
+        background-position: center
+      }
+
+      .profile-content {
+        padding: 18px
+      }
+
+      .profile-avatar {
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #263144;
+        border: 4px solid var(--panel);
+        margin-top: -58px;
+        position: relative
+      }
+
+      .profile-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px
+      }
+
+      .profile-bio {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: var(--muted);
+        margin: 10px 0 16px
+      }
+
+      .profile-close {
+        float: right;
+        margin: 10px
+      }
+
+      .profile-editor {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        margin-top: 14px
+      }
+
+      .directory-switch {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 14px 0
+      }
+
+      .directory-switch button {
+        display: flex;
+        align-items: center;
+        gap: 8px
+      }
+
+      .directory-switch svg {
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round
+      }
+
+      .admin-sort-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0 0 12px
+      }
+
+      .admin-sort-item {
+        cursor: grab
+      }
+
+      .admin-sort-item.dragging {
+        opacity: .45;
+        border-style: dashed
+      }
+
+      /* F3GZ themes */
+      body[data-theme="red"] {
+        --bg: #0b0e14;
+        --panel: #141b27;
+        --panel2: #1c2737;
+        --line: #343b49;
+        --text: #f4f7fc;
+        --muted: #9eabc0;
+        --accent: #e34b55
+      }
+
+      body[data-theme="blue"] {
+        --bg: #081321;
+        --panel: #102238;
+        --panel2: #19314d;
+        --line: #294766;
+        --text: #eef6ff;
+        --muted: #9eb5ce;
+        --accent: #55aaff
+      }
+
+      body[data-theme="purple"] {
+        --bg: #110d1b;
+        --panel: #1d1630;
+        --panel2: #2a2042;
+        --line: #45345f;
+        --text: #f7f0ff;
+        --muted: #b9a9d0;
+        --accent: #b58aff
+      }
+
+      body[data-theme="green"] {
+        --bg: #091510;
+        --panel: #12231b;
+        --panel2: #1b3428;
+        --line: #315342;
+        --text: #effaf2;
+        --muted: #a5c2ae;
+        --accent: #52d18a
+      }
+
+      body[data-theme="orange"] {
+        --bg: #191109;
+        --panel: #281b11;
+        --panel2: #3a2718;
+        --line: #60432b;
+        --text: #fff5e9;
+        --muted: #cbb49b;
+        --accent: #ff9b45
+      }
+
+      body[data-theme="black"] {
+        --bg: #050505;
+        --panel: #101010;
+        --panel2: #1b1b1b;
+        --line: #343434;
+        --text: #f5f5f5;
+        --muted: #a8a8a8;
+        --accent: #f0f0f0
+      }
+
+      body[data-theme="light"] {
+        --bg: #f2f4f8;
+        --panel: #fff;
+        --panel2: #e8edf4;
+        --line: #cbd3df;
+        --text: #182231;
+        --muted: #5f6d80;
+        --accent: #426bd6
+      }
+
+      body[data-theme="light"] input,
+      body[data-theme="light"] textarea,
+      body[data-theme="light"] select {
+        background: #fff;
+        color: #182231
+      }
+
+    </style>
+  </head>
+  <body>
+    <div id="f3gzToastHost" aria-live="polite" aria-atomic="false"></div>
+    <div id="f3gzDialogHost"></div>
+    <header>
+      <div class="logo">F3GZ <span>FINDER</span></div>
+      <nav>
+        <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+          </svg>Discover</button><button data-tab="announcements"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 13V7l15-4v16L4 15v-2zm0 0 3 8h4l-3-7" />
+          </svg>News</button><button data-tab="submit"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>Submit</button><button id="themeToggle" type="button" class="icon-btn" aria-label="Switch theme" title="Switch theme"></button><button id="profileButton" type="button" class="profile-chip hidden"></button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="section active">
+        <div class="directory-tools"><input id="search" aria-label="Search servers" placeholder="⌕  Search communities..."><select id="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select><button id="favoriteSites" class="favorites-icon" type="button" aria-label="Show favorites" title="Favorites">☆</button><button id="allSites" type="button" class="all-channels-btn">All channels</button><button id="featuredSites" class="hidden" type="button">Featured</button><button id="recentSites" class="hidden" type="button">Recently visited</button></div>
+        <div class="directory-switch" role="group" aria-label="Directory type">
+          <button type="button" id="showDiscordDirectory" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z" />
+              <circle cx="8.8" cy="12.8" r="1" />
+              <circle cx="15.2" cy="12.8" r="1" />
+            </svg>Discord Servers</button>
+          <button type="button" id="showWebsiteDirectory"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg>Websites</button>
+        </div>
+        <h2 id="directoryHeading">Discord Servers</h2>
+        <div id="sites" class="grid">
+          <div class="empty">Loading...</div>
+        </div>
+      </section>
+      <section id="announcements" class="section">
+        <div class="hero">
+          <h1>Announcements</h1>
+          <p>News and updates.</p>
+        </div>
+        <div id="newsList" class="panel">Loading...</div>
+      </section>
+      <section id="chat" class="section">
+        <div class="hero">
+          <h1>Community chat</h1>
+          <p>Choose a guest username to join the shared room.</p>
+        </div>
+        <div class="panel chat-panel">
+          <div id="chatLogin">
+            <div class="field"><label>Username</label><input id="chatUsername" maxlength="24" placeholder="Choose a username"></div><button class="primary" id="joinChat">Join chat</button>
+          </div>
+          <div id="chatRoom" class="hidden">
+            <div class="row"><strong id="chatAs"></strong><button id="changeName" class="fit">Change name</button></div>
+            <div id="messages" class="chatbox"></div>
+            <div class="row" style="margin-top:10px"><input id="chatText" maxlength="700" placeholder="Write a message..."><button id="sendChat" class="primary fit">Send</button></div>
+          </div>
+          <div id="chatStatus" class="status"></div>
+        </div>
+        <div class="panel online-panel">
+          <div class="online-head">
+            <h2>Popular members online</h2><span id="onlineCount" class="online-count">Connecting…</span>
+          </div>
+          <p class="small" style="margin:0 0 12px">Live members, ranked by recent community chat activity.</p>
+          <div id="onlineUsers" class="online-grid">
+            <div class="empty">Loading online members…</div>
+          </div>
+        </div>
+      </section>
+      <section id="submit" class="section">
+        <div class="hero">
+          <h1>Community submissions</h1>
+          <p>Suggest a server or report an issue.</p>
+        </div>
+        <div class="panel">
+          <h2>Suggest a website or Discord server</h2>
+          <div class="field"><label>What are you submitting?</label><select id="suggestType">
+              <option value="discord">Discord server</option>
+              <option value="website">Website</option>
+            </select></div>
+          <div class="field"><label>Name</label><input id="suggestName" maxlength="70" placeholder="Name of the website or server"></div>
+          <div class="field"><label>Website URL or Discord invite</label><input id="suggestUrl" maxlength="300" placeholder="https://example.com or https://discord.gg/invite"></div>
+          <div class="field"><label>Category</label><select id="suggestCategory">
+              <option>Community</option>
+              <option>Gaming</option>
+              <option>Tools</option>
+              <option>Entertainment</option>
+              <option>Technology</option>
+              <option>Anime</option>
+              <option>Social</option>
+              <option>Other</option>
+            </select></div>
+          <div class="field"><label>Description</label><textarea id="suggestDescription" maxlength="300" placeholder="Tell us what it is about"></textarea></div>
+          <div class="field"><label>Cover image (optional)</label><input id="suggestImage" type="file" accept="image/*"></div><button class="primary" id="sendSuggestion">Submit for review</button>
+          <div id="suggestStatus" class="status"></div>
+        </div>
+        <div class="panel">
+          <h2>My submissions</h2>
+          <p class="small">Track the review status of your website and Discord submissions.</p>
+          <div id="mySubmissions" class="small">Sign in to view your submissions.</div>
+        </div>
+        <div class="panel">
+          <h2>Report a problem</h2>
+          <div class="field"><label>Issue type</label><select id="reportType">
+              <option>Broken link</option>
+              <option>Unsafe or suspicious website</option>
+              <option>Incorrect information</option>
+              <option>Other</option>
+            </select></div>
+          <div class="field"><label>Details</label><textarea id="reportDetails" maxlength="1200"></textarea></div><button class="primary" id="sendReport">Send report</button>
+          <div id="reportStatus" class="status"></div>
+        </div>
+      </section>
+      <section id="admin" class="section">
+        <div class="hero">
+          <h1>Admin console</h1>
+          <p>Manage directory content and community submissions.</p>
+        </div>
+        <div class="panel" id="adminLogin">
+          <h2>Administrator login</h2>
+          <div class="field"><label>Email</label><input id="adminEmail" type="email" value="free.zyfaro@gmail.com" autocomplete="username"></div>
+          <div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password"></div><button class="primary" id="loginAdmin">Sign in</button>
+          <div id="loginStatus" class="status"></div>
+        </div>
+        <div id="adminArea" class="hidden">
+          <div class="panel admin-topbar">
+            <div><span class="admin-eyebrow">F3GZ CONTROL CENTER</span>
+              <h2 style="margin:5px 0 0">Admin dashboard</h2>
+            </div><button id="logoutAdmin" class="fit">Sign out</button>
+          </div>
+          <div id="adminPageHome" class="admin-page">
+            <div class="admin-welcome">
+              <div>
+                <div class="admin-eyebrow">WORKSPACE OVERVIEW</div>
+                <h2>What would you like to manage?</h2>
+                <p class="muted">Choose a section to open its own workspace.</p>
+              </div>
+            </div>
+            <div class="admin-grid">
+              <button class="admin-tile" type="button" onclick="showAdminPage('add')"><span class="admin-tile-icon">＋</span><strong>Add a server</strong><small>Create a new directory listing</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('servers')"><span class="admin-tile-icon">▤</span><strong>Manage servers</strong><small>Edit, feature, or remove listings</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('news')"><span class="admin-tile-icon">✦</span><strong>Announcements</strong><small>Publish and manage directory news</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('suggestions')"><span class="admin-tile-icon">↗</span><strong>Suggestions</strong><small>Review community submissions</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('reports')"><span class="admin-tile-icon">⚑</span><strong>Reports</strong><small>Review reported listings and issues</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('activity')"><span class="admin-tile-icon">▥</span><strong>Visitor activity</strong><small>View recorded directory visits</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('settings')"><span class="admin-tile-icon">⚙</span><strong>Announcement profile</strong><small>Change the name and picture shown on your posts</small><span class="admin-tile-arrow">Open section →</span></button>
+              <button class="admin-tile" type="button" onclick="showAdminPage('ranks')"><span class="admin-tile-icon">♛</span><strong>Ranks & permissions</strong><small>Create custom staff ranks and configure their permissions</small><span class="admin-tile-arrow">Open section →</span></button>
+            </div>
+          </div>
+          <div id="adminPageAdd" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">DIRECTORY MANAGEMENT</span>
+                <h2>Add a server</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="field"><label>Listing type</label><select id="newListingType">
+                  <option value="discord">Discord server</option>
+                  <option value="website">Website</option>
+                </select></div>
+              <div class="field"><label>Name</label><input id="newName" maxlength="70"></div>
+              <div class="field"><label>URL</label><input id="newUrl" maxlength="300" placeholder="https://example.com"></div>
+              <div class="field"><label>Categories (separate multiple categories with commas)</label><input id="newCategories" maxlength="300" placeholder="Discord, Gaming, Jailbreak, Community"></div>
+              <div class="field"><label>Description</label><textarea id="newDescription" maxlength="300"></textarea></div>
+              <div class="field"><label>Thumbnail (optional; saved in Firestore)</label><input id="newImage" type="file" accept="image/*"></div><label><input id="newFeatured" type="checkbox" style="width:auto"> Featured</label><br><button class="primary" id="addSite" style="margin-top:12px">Add server</button>
+              <div id="addStatus" class="status"></div>
+            </div>
+          </div>
+          <div id="adminPageServers" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">DIRECTORY MANAGEMENT</span>
+                <h2>Manage servers</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <p class="admin-sort-hint">Drag listings up or down to change their order on the public directory. Your order is saved automatically.</p>
+              <div id="adminSites">Loading...</div>
+            </div>
+          </div>
+          <div id="adminPageNews" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">COMMUNICATIONS</span>
+                <h2>Announcements</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Publish announcement</h3>
+              <div class="field"><label>Title</label><input id="newsTitle" maxlength="100"></div>
+              <div class="field"><label>Message</label><textarea id="newsText" maxlength="1500"></textarea></div>
+              <div class="field"><label>Category</label><select id="newsCategory">
+                  <option>Update</option>
+                  <option>Maintenance</option>
+                  <option>Important</option>
+                </select></div><label><input id="newsPinned" type="checkbox" style="width:auto"> Pin announcement</label><br><button class="primary" id="publishNews" style="margin-top:12px">Publish</button>
+              <div id="adminNews"></div>
+            </div>
+          </div>
+          <div id="adminPageSuggestions" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">COMMUNITY INPUT</span>
+                <h2>Server suggestions</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <div id="adminSuggestions">Loading...</div>
+            </div>
+          </div>
+          <div id="adminPageReports" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">MODERATION</span>
+                <h2>Reports</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <div id="adminReports">Loading...</div>
+            </div>
+          </div>
+          <div id="adminPageActivity" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">ANALYTICS</span>
+                <h2>Visitor activity</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <div id="adminStats">Loading...</div>
+            </div>
+          </div>
+          <div id="adminPageRanks" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">STAFF MANAGEMENT</span>
+                <h2>Ranks & permissions</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Create a rank</h3>
+              <div class="field"><label>Rank name</label><input id="newRankName" maxlength="32" placeholder="e.g. Moderator"></div>
+              <div class="field"><label>Badge color</label><input id="newRankColor" type="color" value="#e34b55" style="width:76px;height:44px;padding:4px"></div>
+              <div class="field"><label>Permissions</label>
+                <div id="newRankPermissions" class="permission-grid"></div>
+              </div><button id="createRank" class="primary" type="button">Create rank</button>
+              <div id="rankStatus" class="status"></div>
+            </div>
+            <div class="panel">
+              <h3>Existing ranks</h3>
+              <div id="rankList">Loading ranks…</div>
+            </div>
+            <p class="small">Rank definitions are stored in Firestore under <code>ranks</code>. This editor is available to the configured owner account only. Firestore security rules must also enforce staff permissions; hiding controls in the page is not a security boundary.</p>
+          </div>
+          <div id="adminPageSettings" class="admin-page hidden">
+            <div class="admin-page-head"><button type="button" onclick="showAdminPage('home')">← Dashboard</button>
+              <div><span class="admin-eyebrow">PUBLIC IDENTITY</span>
+                <h2>Announcement profile</h2>
+              </div>
+            </div>
+            <div class="panel">
+              <p class="muted">This name and picture appear beside announcements you publish.</p>
+              <div class="field"><label>Display name</label><input id="announcementAuthorName" maxlength="40" placeholder="F3GZ"></div>
+              <div class="field"><label>Profile picture</label><input id="announcementAuthorImage" type="file" accept="image/*"></div>
+              <div class="profile-preview"><img id="announcementProfilePreview" alt="Profile preview">
+                <div><strong id="announcementPreviewName">F3GZ</strong><small>ADMIN · Announcement author</small></div>
+              </div>
+              <div class="row"><button id="clearAnnouncementAvatar" type="button">Remove picture</button><button id="saveAnnouncementProfile" class="primary" type="button">Save profile</button></div>
+              <div id="announcementProfileStatus" class="status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="accountGate" class="account-backdrop hidden">
+      <div class="account-card">
+        <div class="logo">F3GZ <span>COMMUNITY</span></div>
+        <div id="guestRegister">
+          <h2>Choose your guest username</h2>
+          <p class="muted">Your guest profile is saved to your Firebase account and restored when you return on this browser/device.</p><input id="guestUsername" maxlength="24" autocomplete="username" placeholder="At least 6 letters"><button class="primary wide" id="createGuest">Create guest account</button>
+          <div id="guestStatus" class="status"></div>
+        </div>
+        <div id="adminGate" class="hidden">
+          <h2>Administrator login</h2><input id="gateAdminEmail" type="email" autocomplete="username" placeholder="Admin email"><input id="gateAdminPassword" type="password" autocomplete="current-password" placeholder="Password"><button class="primary wide" id="gateAdminLogin">Sign in as admin</button><button id="backToGuest" class="wide">Back</button>
+          <div id="gateAdminStatus" class="status"></div>
+        </div>
+        <div id="gateActions"><button id="showAdminLogin" class="quiet-link">Administrator login</button></div>
+      </div>
+    </div>
+    <div id="editSiteModal" class="edit-site-modal hidden" role="dialog" aria-modal="true" aria-label="Edit server">
+      <div class="edit-site-card">
+        <div class="edit-site-head">
+          <h2 style="margin:0">Edit server</h2><button type="button" onclick="closeEditSite()" aria-label="Close">✕</button>
+        </div><input id="editSiteId" type="hidden">
+        <div class="field"><label>Listing type</label><select id="editSiteType">
+            <option value="discord">Discord server</option>
+            <option value="website">Website</option>
+          </select></div>
+        <div class="field"><label>Server name</label><input id="editSiteName" maxlength="70"></div>
+        <div class="field"><label>Website / invite URL</label><input id="editSiteUrl" maxlength="300"></div>
+        <div class="field"><label>Categories (separate multiple with commas)</label><input id="editSiteCategories" maxlength="300" placeholder="Discord, Gaming, Community"></div>
+        <div class="field"><label>Description</label><textarea id="editSiteDescription" maxlength="300"></textarea></div>
+        <div class="field"><label>Replace thumbnail (optional)</label><input id="editSiteImage" type="file" accept="image/*"></div><label><input id="editSiteRemoveImage" type="checkbox" style="width:auto"> Remove current thumbnail</label>
+        <div class="field"><label><input id="editSiteFeatured" type="checkbox" style="width:auto"> Featured server</label></div>
+        <div class="row"><button type="button" onclick="closeEditSite()">Cancel</button><button type="button" class="primary" id="saveEditSite">Save changes</button></div>
+        <div id="editSiteStatus" class="status"></div>
+      </div>
+    </div>
+    <div id="commentsModal" class="comments-modal hidden" role="dialog" aria-modal="true" aria-label="Post comments">
+      <div class="comments-card">
+        <div class="comments-head"><strong id="commentsTitle">Comments</strong><button type="button" onclick="closeComments()" aria-label="Close comments">✕</button></div>
+        <div id="commentsList" class="comments-list"></div>
+        <div class="comment-compose"><textarea id="commentInput" maxlength="700" placeholder="Write a comment..."></textarea>
+          <div class="row" style="margin-top:8px"><button id="commentEmoji" type="button" class="fit">😀</button><button id="sendComment" class="primary">Comment</button></div>
+          <div id="commentStatus" class="status"></div>
+        </div>
+      </div>
+    </div>
+    <div id="memberProfileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-label="Member profile">
+      <div class="profile-card"><button type="button" class="profile-close" onclick="closeMemberProfile()" aria-label="Close profile">✕</button>
+        <div id="memberProfileBanner" class="profile-banner"></div>
+        <div class="profile-content">
+          <div class="profile-top">
+            <div><img id="memberProfileAvatar" class="profile-avatar" alt="Profile picture">
+              <h2 id="memberProfileName" style="margin:8px 0 2px"></h2>
+              <div id="memberProfileUsername" class="small"></div>
+            </div><span id="memberProfileRank" class="badge hidden"></span>
+          </div>
+          <p id="memberProfileBio" class="profile-bio">No bio yet.</p>
+          <div id="memberProfileEditor" class="profile-editor hidden">
+            <h3>Edit your profile</h3>
+            <div class="field"><label>Display name</label><input id="editProfileDisplayName" maxlength="40" placeholder="Your display name"></div>
+            <div class="field"><label>Bio</label><textarea id="editProfileBio" maxlength="240" placeholder="Tell everyone a little about yourself"></textarea></div>
+            <div class="field"><label>Profile picture (upload from your device)</label><input id="editProfileAvatar" type="file" accept="image/*"></div>
+            <div class="field"><label>Profile banner (upload from your device)</label><input id="editProfileBanner" type="file" accept="image/*"></div>
+            <div class="row"><button type="button" class="primary" id="saveMemberProfile">Save profile</button><button type="button" onclick="closeMemberProfile()">Cancel</button></div>
+            <div id="memberProfileStatus" class="status"></div>
+          </div><button id="editMemberProfile" class="primary hidden" type="button" onclick="toggleMemberProfileEditor(true)">Edit my profile</button>
+        </div>
+      </div>
+    </div>
+    <footer>F3GZ Finder · Community-powered server directory</footer>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyAVpDXQ1yzSWznfcderJr0etKV8y6Jyofw",
+        authDomain: "orbit-e6740.firebaseapp.com",
+        projectId: "orbit-e6740",
+        storageBucket: "orbit-e6740.firebasestorage.app",
+        messagingSenderId: "91306561959",
+        appId: "1:91306561959:web:f1a667fdb6cfe163a3a682",
+        measurementId: "G-2GJX1V0459"
+      };
+      const ADMIN_EMAIL = "free.zyfaro@gmail.com";
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth(),
+        db = firebase.firestore();
+      const $ = id => document.getElementById(id),
+        esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        } [c]));
+      const msg = (id, t) => $(id).textContent = t;
+      /* CREATED BY F3GZ — native alert replacements */
+      function toast(message, kind = "success", duration = 3400) {
+        const host = $("f3gzToastHost");
+        if (!host) return;
+        const item = document.createElement("div");
+        item.className = "f3gz-toast";
+        const mark = document.createElement("span");
+        mark.className = "f3gz-toast-mark";
+        mark.textContent = kind === "error" ? "!" : kind === "info" ? "i" : "✓";
+        const label = document.createElement("span");
+        label.textContent = String(message || "");
+        item.append(mark, label);
+        host.appendChild(item);
+        setTimeout(() => {
+          item.classList.add("out");
+          setTimeout(() => item.remove(), 220)
+        }, duration);
+      }
+
+      /* CREATED BY F3GZ — custom in-site dialogs; no native alert/confirm/prompt or Notification API. */
+      function f3gzDialog({
+        title = "Confirm",
+        message = "",
+        value = "",
+        input = false,
+        confirmText = "Continue",
+        danger = false
+      } = {}) {
+        return new Promise(resolve => {
+          const host = $("f3gzDialogHost");
+          if (!host) return resolve(input ? null : false);
+          const wrap = document.createElement("div");
+          wrap.className = "f3gz-dialog-backdrop";
+          const card = document.createElement("div");
+          card.className = "f3gz-dialog";
+          card.setAttribute("role", "dialog");
+          card.setAttribute("aria-modal", "true");
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+          const body = document.createElement("p");
+          body.textContent = message;
+          card.append(heading, body);
+          let field = null;
+          if (input) {
+            field = document.createElement("input");
+            field.value = value;
+            field.maxLength = 1500;
+            card.append(field)
+          }
+          const actions = document.createElement("div");
+          actions.className = "f3gz-dialog-actions";
+          const cancel = document.createElement("button");
+          cancel.type = "button";
+          cancel.textContent = "Cancel";
+          const ok = document.createElement("button");
+          ok.type = "button";
+          ok.textContent = confirmText;
+          ok.className = danger ? "danger" : "primary";
+          const finish = result => {
+            wrap.remove();
+            resolve(result)
+          };
+          cancel.onclick = () => finish(input ? null : false);
+          ok.onclick = () => finish(input ? field.value : true);
+          wrap.addEventListener("click", e => {
+            if (e.target === wrap) finish(input ? null : false)
+          });
+          card.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              finish(input ? null : false)
+            }
+            if (e.key === "Enter" && input) {
+              e.preventDefault();
+              finish(field.value)
+            }
+          });
+          actions.append(cancel, ok);
+          card.append(actions);
+          wrap.append(card);
+          host.append(wrap);
+          if (field) {
+            field.focus();
+            field.select()
+          } else ok.focus();
+        });
+      }
+      const f3gzConfirm = (message, opts = {}) => f3gzDialog({
+        title: opts.title || "Are you sure?",
+        message,
+        confirmText: opts.confirmText || "Confirm",
+        danger: !!opts.danger
+      });
+      const f3gzPrompt = (message, value = "") => f3gzDialog({
+        title: "Edit details",
+        message,
+        value,
+        input: true,
+        confirmText: "Save"
+      });
+
+      let adminWelcomeShown = false;
+      const validUrl = s => {
+        try {
+          let u = new URL(s);
+          return u.protocol === "https:" || u.protocol === "http:"
+        } catch {
+          return false
+        }
+      };
+      let isAdmin = false,
+        websites = [],
+        mode = "all",
+        chatUnsub = null,
+        directoryType = "discord";
+      document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        $(b.dataset.tab).classList.add("active");
+        if (b.dataset.tab === "admin" && isAdmin) loadAdmin()
+      });
+
+      function showAdminPage(page) {
+        if (!isAdmin) return;
+        document.querySelectorAll("#adminArea .admin-page").forEach(p => p.classList.add("hidden"));
+        const target = $("adminPage" + page.charAt(0).toUpperCase() + page.slice(1));
+        if (target) target.classList.remove("hidden");
+        if (page === "ranks") loadRanks();
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        })
+      }
+      auth.onAuthStateChanged(async user => {
+        isAdmin = !!(user && !user.isAnonymous && user.email?.toLowerCase() === ADMIN_EMAIL);
+        $("adminLogin").classList.toggle("hidden", isAdmin);
+        $("adminArea").classList.toggle("hidden", !isAdmin);
+        if (isAdmin) {
+          showAdminPage("home");
+          loadAnnouncementProfile();
+          loadAdmin();
+          if (!adminWelcomeShown) {
+            adminWelcomeShown = true;
+            (async () => {
+              try {
+                const [submissions, reports] = await Promise.all([db.collection("suggestions").where("status", "==", "pending").get(), db.collection("reports").where("status", "==", "open").get()]);
+                const a = submissions.size,
+                  b = reports.size;
+                if (a || b) toast(`Welcome back — you have ${a} submission${a===1?"":"s"} and ${b} report${b===1?"":"s"} waiting.`, "info", 6500);
+                else toast("Welcome back — you're all caught up.", "success", 4200)
+              } catch (e) {
+                console.warn("Could not load inbox counts", e)
+              }
+            })()
+          }
+        }
+        if (user) {
+          loadMySubmissions()
+        }
+        if (!user) {
+          try {
+            await auth.signInAnonymously()
+          } catch (e) {
+            console.error(e);
+            msg("chatStatus", "Enable Anonymous sign-in in Firebase Authentication.")
+          }
+        }
+      });
+      async function ensureAuth() {
+        if (!auth.currentUser) await auth.signInAnonymously();
+        return auth.currentUser
+      }
+      async function loadMySubmissions() {
+        const host = $("mySubmissions");
+        if (!host) return;
+        try {
+          await ensureAuth();
+          const snap = await db.collection("suggestions").where("uid", "==", auth.currentUser.uid).limit(30).get();
+          const rows = snap.docs.sort((a, b) => {
+            const av = a.data().createdAt?.toMillis?.() || 0,
+              bv = b.data().createdAt?.toMillis?.() || 0;
+            return bv - av
+          });
+          host.innerHTML = snap.empty ? "You have not submitted anything yet." : rows.map(d => {
+            const x = d.data();
+            return `<div class="item"><strong>${esc(x.name||"Untitled")}</strong> <span class="badge">${x.type==="website"?"Website":"Discord"}</span> <span class="badge">${esc(x.status||"pending")}</span><div class="small">${esc(x.url||"")}</div></div>`
+          }).join("")
+        } catch (e) {
+          host.textContent = "Could not load your submissions: " + e.message
+        }
+      }
+      async function loadWebsites() {
+        try {
+          let s = await db.collection("websites").get();
+          websites = s.docs.map(d => ({
+            id: d.id,
+            ...d.data()
+          }));
+          renderSites()
+        } catch (e) {
+          $("sites").innerHTML = '<div class="empty">Could not load websites. Check Firestore rules and Firebase setup.</div>';
+          console.error(e)
+        }
+      }
+
+      function siteCategories(site) {
+        const values = Array.isArray(site.categories) ? site.categories : (site.category ? [site.category] : ["Other"]);
+        return [...new Set(values.map(v => String(v).trim()).filter(Boolean))];
+      }
+
+      function refreshCategoryFilter() {
+        const select = $("category"),
+          current = select.value;
+        const cats = [...new Set(websites.flatMap(siteCategories))].sort((a, b) => a.localeCompare(b));
+        select.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        if (cats.includes(current)) select.value = current;
+      }
+
+      function siteTime(site) {
+        const value = site.createdAt;
+        return value && typeof value.toMillis === "function" ? value.toMillis() : value && typeof value.seconds === "number" ? value.seconds * 1000 : 0
+      }
+
+      function renderSites() {
+        refreshCategoryFilter();
+        let q = $("search").value.toLowerCase().trim(),
+          cat = $("category").value,
+          list = websites.filter(s => (String(s.type || "discord").toLowerCase() === directoryType) && (!q || `${s.name||""} ${s.description||""} ${siteCategories(s).join(" ")}`.toLowerCase().includes(q)) && (!cat || siteCategories(s).includes(cat)));
+        /* CREATED BY F3GZ — newest-first directory ordering. The five newest listings lead, then featured listings, then older listings. No server is duplicated. */
+        if (mode === "all") {
+          const hasManualOrder = list.some(x => typeof x.sortOrder === "number");
+          const byNewest = [...list].sort((a, b) => hasManualOrder ? (Number(a.sortOrder ?? 999999) - Number(b.sortOrder ?? 999999) || siteTime(b) - siteTime(a)) : siteTime(b) - siteTime(a));
+          const newest = byNewest.slice(0, 5);
+          const newestIds = new Set(newest.map(s => s.id));
+          const featured = byNewest.filter(s => s.featured && !newestIds.has(s.id));
+          const old = byNewest.filter(s => !newestIds.has(s.id) && !s.featured);
+          list = [...newest, ...featured, ...old]
+        }
+        if (mode === "featured") list = list.filter(s => s.featured).sort((a, b) => siteTime(b) - siteTime(a));
+        if (mode === "favorites") {
+          let f = JSON.parse(localStorage.getItem("f3gz_favs") || "[]");
+          list = list.filter(s => f.includes(s.id)).sort((a, b) => siteTime(b) - siteTime(a))
+        }
+        if (mode === "recent") {
+          let r = JSON.parse(localStorage.getItem("f3gz_recent") || "[]");
+          list = r.map(id => list.find(s => s.id === id)).filter(Boolean)
+        }
+        if (!list.length) {
+          $("sites").innerHTML = '<div class="empty">No websites found yet.</div>';
+          return
+        }
+        $("sites").innerHTML = list.map(s => {
+          let f = JSON.parse(localStorage.getItem("f3gz_favs") || "[]").includes(s.id);
+          return `<article class="card"><div class="thumb">${s.image?`<img src="${esc(s.image)}" alt="">`:(directoryType==="discord"?'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;fill:currentColor"><path d="M19.7 5.2A18.7 18.7 0 0 0 15.1 3.8l-.6 1.2a17 17 0 0 0-5 0l-.6-1.2a18.7 18.7 0 0 0-4.6 1.4C1.4 9.5.6 13.7 1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 13 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-5.3-12.6Z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>')}</div><div class="cardbody"><div class="category-tags">${siteCategories(s).map(c=>`<span class="badge">${esc(c)}</span>`).join("")}${s.featured?'<span class="badge">Featured</span>':""}</div><h3>${esc(s.name)}</h3><p class="muted">${esc(s.description||"No description.")}</p><div class="card-actions"><button class="primary" onclick="openSite('${s.id}')">↗ Open</button><button type="button" onclick="copySiteLink('${s.id}')">▢ Copy</button><button class="fav-btn" type="button" onclick="toggleFav('${s.id}')" aria-label="${f?"Remove favorite":"Add favorite"}">${f?"★":"☆"}</button></div><div class="small">${Number(s.visits||0)} recorded visits</div></div></article>`
+        }).join("")
+      }
+      $("search").oninput = renderSites;
+      $("category").onchange = renderSites;
+
+      function setDirectoryType(type) {
+        directoryType = type;
+        mode = "all";
+        $("directoryHeading").textContent = type === "discord" ? "Discord Servers" : "Websites";
+        $("showDiscordDirectory").classList.toggle("primary", type === "discord");
+        $("showWebsiteDirectory").classList.toggle("primary", type === "website");
+        $("search").placeholder = type === "discord" ? "⌕  Search Discord servers..." : "⌕  Search websites...";
+        $("allSites").classList.add("is-active");
+        renderSites()
+      }
+      $("showDiscordDirectory").onclick = () => setDirectoryType("discord");
+      $("showWebsiteDirectory").onclick = () => setDirectoryType("website");
+
+      function setDirectoryMode(next) {
+        mode = next;
+        $("search").value = "";
+        $("category").value = "";
+        $("favoriteSites").classList.toggle("is-active", next === "favorites");
+        $("allSites").classList.toggle("is-active", next === "all");
+        renderSites()
+      }
+      $("allSites").onclick = () => setDirectoryMode("all");
+      $("featuredSites").onclick = () => setDirectoryMode("featured");
+      $("favoriteSites").onclick = () => setDirectoryMode(mode === "favorites" ? "all" : "favorites");
+      $("recentSites").onclick = () => setDirectoryMode("recent");
+      window.toggleFav = id => {
+        let a = JSON.parse(localStorage.getItem("f3gz_favs") || "[]");
+        a = a.includes(id) ? a.filter(x => x !== id) : [...a, id];
+        localStorage.setItem("f3gz_favs", JSON.stringify(a));
+        if (mode === "favorites" && !a.includes(id)) {
+          toast("Removed from favorites.", "info");
+        } else {
+          toast(a.includes(id) ? "Added to favorites." : "Removed from favorites.", "success", 1800)
+        }
+        renderSites()
+      };
+      window.copySiteLink = async id => {
+        const site = websites.find(x => x.id === id);
+        if (!site || !validUrl(site.url)) return toast("No valid invite link is saved for this server.");
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(site.url)
+          } else {
+            const box = document.createElement("textarea");
+            box.value = site.url;
+            box.style.position = "fixed";
+            box.style.opacity = "0";
+            document.body.appendChild(box);
+            box.select();
+            const ok = document.execCommand("copy");
+            box.remove();
+            if (!ok) throw Error("Clipboard unavailable")
+          }
+          toast("Discord invite link copied!")
+        } catch (e) {
+          toast("Could not copy the invite link. Please copy it from the server details.", "error")
+        }
+      };
+      window.openSite = async id => {
+        let s = websites.find(x => x.id === id);
+        if (!s || !validUrl(s.url)) return toast("Invalid website URL.");
+        let w = window.open("about:blank", "_blank");
+        if (!w) return toast("Allow pop-ups for this website and try again.");
+        try {
+          w.opener = null;
+          w.location.replace(s.url)
+        } catch {
+          w.location.href = s.url
+        }
+        let r = JSON.parse(localStorage.getItem("f3gz_recent") || "[]");
+        r = [id, ...r.filter(x => x !== id)].slice(0, 15);
+        localStorage.setItem("f3gz_recent", JSON.stringify(r));
+        try {
+          await ensureAuth();
+          await db.collection("visits").add({
+            siteId: id,
+            siteName: s.name,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await db.collection("websites").doc(id).update({
+            visits: firebase.firestore.FieldValue.increment(1)
+          });
+          s.visits = Number(s.visits || 0) + 1;
+          renderSites()
+        } catch (e) {
+          console.warn(e)
+        }
+      };
+      let announcementProfile = {
+        name: "F3GZ",
+        avatar: ""
+      };
+      async function loadAnnouncementProfile() {
+        try {
+          const snap = await db.collection("announcements").doc("_adminProfile").get();
+          if (snap.exists) {
+            const d = snap.data();
+            announcementProfile = {
+              name: String(d.name || "F3GZ"),
+              avatar: String(d.avatar || "")
+            }
+          }
+        } catch (e) {
+          console.warn("Announcement profile could not load", e)
+        }
+        syncAnnouncementProfileForm()
+      }
+
+      function syncAnnouncementProfileForm() {
+        const name = $("announcementAuthorName"),
+          preview = $("announcementProfilePreview"),
+          previewName = $("announcementPreviewName");
+        if (name) name.value = announcementProfile.name || "F3GZ";
+        if (previewName) previewName.textContent = announcementProfile.name || "F3GZ";
+        if (preview) {
+          preview.src = announcementProfile.avatar || "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#29364a"/><text x="40" y="49" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="white">' + ((announcementProfile.name || "F").trim().charAt(0).toUpperCase()) + '</text></svg>')
+        }
+      }
+      $("announcementAuthorName").addEventListener("input", () => {
+        $("announcementPreviewName").textContent = $("announcementAuthorName").value.trim() || "F3GZ"
+      });
+      $("announcementAuthorImage").addEventListener("change", async () => {
+        try {
+          const data = await compressImage($("announcementAuthorImage").files[0]);
+          if (data) {
+            $("announcementProfilePreview").src = data;
+          }
+        } catch (e) {
+          msg("announcementProfileStatus", e.message)
+        }
+      });
+      $("clearAnnouncementAvatar").onclick = () => {
+        announcementProfile.avatar = "";
+        $("announcementAuthorImage").value = "";
+        syncAnnouncementProfileForm();
+        msg("announcementProfileStatus", "Picture removed from preview. Save to apply.")
+      };
+      $("saveAnnouncementProfile").onclick = async () => {
+        if (!isAdmin) return;
+        const name = $("announcementAuthorName").value.trim();
+        if (!name) return msg("announcementProfileStatus", "Enter a display name.");
+        try {
+          $("saveAnnouncementProfile").disabled = true;
+          msg("announcementProfileStatus", "Saving profile…");
+          let avatar = announcementProfile.avatar;
+          if ($("announcementAuthorImage").files[0]) avatar = await compressImage($("announcementAuthorImage").files[0]);
+          await db.collection("announcements").doc("_adminProfile").set({
+            name,
+            avatar,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, {
+            merge: true
+          });
+          announcementProfile = {
+            name,
+            avatar
+          };
+          $("announcementAuthorImage").value = "";
+          syncAnnouncementProfileForm();
+          msg("announcementProfileStatus", "Announcement profile saved!")
+        } catch (e) {
+          msg("announcementProfileStatus", "Could not save: " + e.message)
+        } finally {
+          $("saveAnnouncementProfile").disabled = false
+        }
+      };
+      async function loadNews() {
+        try {
+          let snap = await db.collection("announcements").orderBy("createdAt", "desc").limit(50).get(),
+            items = snap.docs.map(d => ({
+              id: d.id,
+              ...d.data()
+            })).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+          window.newsItems = items;
+          $("newsList").innerHTML = items.length ? items.map(n => {
+            const author = esc(n.authorName || "F3GZ"),
+              avatar = n.authorAvatar || "",
+              fallback = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#29364a"/><text x="40" y="49" text-anchor="middle" font-family="Arial" font-size="30" font-weight="700" fill="white">F</text></svg>');
+            return `<article class="notice ${n.pinned?"pinned":""}"><span class="badge">${esc(n.category||"Update")}</span>${n.pinned?'<span class="badge">Pinned</span>':""}<div class="announcement-author"><img class="announcement-avatar" src="${esc(avatar||fallback)}" alt=""><div><div class="announcement-author-name">${author}<span class="announcement-author-role">ADMIN</span></div><div class="announcement-meta">F3GZ Finder · ${n.createdAt?.toDate?n.createdAt.toDate().toLocaleString():""}</div></div></div><h3 class="announcement-title">${esc(n.title)}</h3><p class="announcement-body">${esc(n.text)}</p><div id="postEngage-${n.id}" class="post-actions"><button onclick="togglePostLike('${n.id}')"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg> Like <span id="postLikeCount-${n.id}">…</span></button><button onclick="openComments('${n.id}')">💬 Comments</button><button onclick="showPostReactions('${n.id}')">😀 React</button></div><div id="postReactions-${n.id}" class="reaction-strip"></div></article>`
+          }).join("") : '<div class="empty">No announcements yet.</div>';
+          items.forEach(n => watchPostEngagement(n.id))
+        } catch (e) {
+          $("newsList").textContent = "Could not load announcements.";
+          console.error(e)
+        }
+      }
+      async function joinChat() {
+        let n = $("chatUsername").value.trim();
+        if (n.length < 2 || n.length > 24) return msg("chatStatus", "Username must be 2–24 characters.");
+        try {
+          await ensureAuth();
+          localStorage.setItem("f3gz_chat_name", n);
+          $("chatLogin").classList.add("hidden");
+          $("chatRoom").classList.remove("hidden");
+          $("chatAs").textContent = "Chatting as " + n;
+          startChat()
+        } catch (e) {
+          msg("chatStatus", "Could not join: " + e.message)
+        }
+      }
+      $("joinChat").onclick = joinChat;
+      $("changeName").onclick = () => {
+        if (chatUnsub) chatUnsub();
+        $("chatRoom").classList.add("hidden");
+        $("chatLogin").classList.remove("hidden");
+        $("chatUsername").value = localStorage.getItem("f3gz_chat_name") || ""
+      };
+
+      function startChat() {
+        if (chatUnsub) chatUnsub();
+        chatUnsub = db.collection("chat").orderBy("createdAt", "desc").limit(80).onSnapshot(s => {
+          $("messages").innerHTML = s.docs.map(d => d.data()).reverse().map(m => `<div class="chatmsg"><button type="button" class="copy-name" data-copyname="${esc(m.username)}" title="Tap to copy username">${esc(m.username)}</button><span class="copy-hint">· tap name to copy</span><div>${esc(m.text)}</div><div class="small">${m.createdAt?.toDate?m.createdAt.toDate().toLocaleTimeString():""}</div></div>`).join("");
+          $("messages").scrollTop = $("messages").scrollHeight
+        }, e => msg("chatStatus", "Chat error: " + e.message))
+      }
+      async function sendChat() {
+        let t = $("chatText").value.trim(),
+          n = localStorage.getItem("f3gz_chat_name") || "Guest";
+        if (!t) return;
+        try {
+          await ensureAuth();
+          await db.collection("chat").add({
+            uid: auth.currentUser.uid,
+            username: n,
+            text: t,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          $("chatText").value = "";
+          msg("chatStatus", "")
+        } catch (e) {
+          msg("chatStatus", "Could not send: " + e.message)
+        }
+      }
+      $("sendChat").onclick = sendChat;
+      $("chatText").onkeydown = e => {
+        if (e.key === "Enter") sendChat()
+      };
+      $("messages").addEventListener("click", async e => {
+        let b = e.target.closest("[data-copyname]");
+        if (!b) return;
+        let name = b.dataset.copyname;
+        try {
+          await navigator.clipboard.writeText(name);
+          toast("Copied username: " + name)
+        } catch {
+          msg("chatStatus", "Select the username text to copy it.")
+        }
+      });
+      if (localStorage.getItem("f3gz_chat_name")) $("chatUsername").value = localStorage.getItem("f3gz_chat_name");
+      $("sendSuggestion").onclick = async () => {
+        let name = $("suggestName").value.trim(),
+          url = $("suggestUrl").value.trim(),
+          description = $("suggestDescription").value.trim(),
+          type = $("suggestType").value;
+        const isDiscord = type === "discord";
+        if (!name || !validUrl(url)) return msg("suggestStatus", "Enter a name and a valid http(s) URL.");
+        if (isDiscord && !/(discord\.gg\/|discord(app)?\.com\/invite\/)/i.test(url)) return msg("suggestStatus", "Please enter a valid Discord invite link.");
+        try {
+          await ensureAuth();
+          let image = await compressImage($("suggestImage").files[0]);
+          await db.collection("suggestions").add({
+            uid: auth.currentUser.uid,
+            type,
+            name,
+            url,
+            category: $("suggestCategory").value,
+            description,
+            image,
+            status: "pending",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          msg("suggestStatus", "Submission sent for admin review.");
+          toast("Your submission was sent successfully.", "success", 2600);
+          ["suggestName", "suggestUrl", "suggestDescription"].forEach(id => $(id).value = "");
+          $("suggestImage").value = "";
+          await loadMySubmissions()
+        } catch (e) {
+          msg("suggestStatus", "Could not submit: " + e.message)
+        }
+      };
+      $("sendReport").onclick = async () => {
+        let details = $("reportDetails").value.trim();
+        if (details.length < 5) return msg("reportStatus", "Please add at least a few details.");
+        try {
+          await ensureAuth();
+          let r = await db.collection("reports").add({
+            uid: auth.currentUser.uid,
+            site: "",
+            type: $("reportType").value,
+            details,
+            status: "open",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          msg("reportStatus", "Report received. Reference: " + r.id.slice(0, 8).toUpperCase());
+          toast("Your report was submitted.", "success", 2600);
+          $("reportDetails").value = ""
+        } catch (e) {
+          msg("reportStatus", "Could not submit: " + e.message)
+        }
+      };
+      $("loginAdmin").onclick = async () => {
+        let email = $("adminEmail").value.trim(),
+          password = $("adminPassword").value;
+        if (!email || !password) return msg("loginStatus", "Enter email and password.");
+        try {
+          let r = await auth.signInWithEmailAndPassword(email, password);
+          if (r.user.email?.toLowerCase() !== ADMIN_EMAIL) {
+            await auth.signOut();
+            return msg("loginStatus", "This is not the configured admin account.")
+          }
+          $("adminPassword").value = "";
+          msg("loginStatus", "Signed in.")
+        } catch (e) {
+          msg("loginStatus", "Login failed: " + e.message)
+        }
+      };
+      $("logoutAdmin").onclick = () => auth.signOut();
+      async function compressImage(file) {
+        if (!file) return "";
+        if (!file.type.startsWith("image/")) throw Error("Choose an image file.");
+        let data = await new Promise((ok, no) => {
+          let r = new FileReader();
+          r.onload = () => ok(r.result);
+          r.onerror = no;
+          r.readAsDataURL(file)
+        });
+        let img = await new Promise((ok, no) => {
+          let i = new Image();
+          i.onload = () => ok(i);
+          i.onerror = no;
+          i.src = data
+        });
+        let c = document.createElement("canvas"),
+          scale = Math.min(1, 600 / Math.max(img.width, img.height));
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        let q = .65,
+          out = c.toDataURL("image/jpeg", q);
+        while (out.length > 130000 && q > .2) {
+          q -= .08;
+          out = c.toDataURL("image/jpeg", q)
+        }
+        if (out.length > 145000) throw Error("Image is too large. Choose a smaller image.");
+        return out
+      }
+      $("addSite").onclick = async () => {
+        let name = $("newName").value.trim(),
+          url = $("newUrl").value.trim(),
+          categories = [...new Set($("newCategories").value.split(",").map(x => x.trim()).filter(Boolean))];
+        if (!name || !validUrl(url)) return msg("addStatus", "Enter a website name and valid URL.");
+        if (!categories.length) categories = ["Other"];
+        try {
+          let image = await compressImage($("newImage").files[0]);
+          await db.collection("websites").add({
+            type: $("newListingType").value,
+            name,
+            url,
+            categories,
+            category: categories[0],
+            description: $("newDescription").value.trim(),
+            image,
+            featured: $("newFeatured").checked,
+            visits: 0,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          msg("addStatus", "Website added.");
+          ["newName", "newUrl", "newCategories", "newDescription"].forEach(id => $(id).value = "");
+          $("newImage").value = "";
+          $("newFeatured").checked = false;
+          await loadWebsites();
+          loadAdmin()
+        } catch (e) {
+          msg("addStatus", "Could not add: " + e.message)
+        }
+      };
+      $("publishNews").onclick = async () => {
+        let title = $("newsTitle").value.trim(),
+          text = $("newsText").value.trim();
+        if (!title || !text) return msg("adminNews", "Add a title and message.");
+        try {
+          await db.collection("announcements").add({
+            title,
+            text,
+            category: $("newsCategory").value,
+            pinned: $("newsPinned").checked,
+            authorName: announcementProfile.name || "F3GZ",
+            authorAvatar: announcementProfile.avatar || "",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          $("newsTitle").value = "";
+          $("newsText").value = "";
+          $("newsPinned").checked = false;
+          msg("adminNews", "Announcement published.");
+          await loadNews();
+          loadAdmin()
+        } catch (e) {
+          msg("adminNews", "Could not publish: " + e.message)
+        }
+      };
+
+      function enableAdminDragSort() {
+        const box = $("adminSites");
+        if (!box) return;
+        let dragged = null;
+        box.querySelectorAll("[data-sort-id]").forEach(el => {
+          el.addEventListener("dragstart", e => {
+            dragged = el;
+            el.classList.add("dragging");
+            e.dataTransfer.effectAllowed = "move"
+          });
+          el.addEventListener("dragend", () => {
+            el.classList.remove("dragging");
+            dragged = null
+          });
+          el.addEventListener("dragover", e => {
+            e.preventDefault();
+            if (!dragged || dragged === el) return;
+            const r = el.getBoundingClientRect();
+            box.insertBefore(dragged, e.clientY < r.top + r.height / 2 ? el : el.nextSibling)
+          });
+          el.addEventListener("drop", e => e.preventDefault())
+        });
+        box.ondragend = async () => {
+          const rows = [...box.querySelectorAll("[data-sort-id]")];
+          try {
+            const batch = db.batch();
+            rows.forEach((el, i) => batch.update(db.collection("websites").doc(el.dataset.sortId), {
+              sortOrder: i
+            }));
+            await batch.commit();
+            websites = websites.map(x => ({
+              ...x,
+              sortOrder: rows.findIndex(el => el.dataset.sortId === x.id)
+            }));
+            renderSites();
+            toast("Directory order saved.", "success", 1800)
+          } catch (e) {
+            toast("Could not save card order: " + e.message)
+          }
+        }
+      }
+      async function loadAdmin() {
+        if (!isAdmin) return;
+        try {
+          await loadAnnouncementProfile();
+          let ss = await db.collection("websites").get();
+          const adminListings = ss.docs.map(d => ({
+            id: d.id,
+            ...d.data()
+          })).filter(x => String(x.type || "discord") === "discord" || String(x.type) === "website").sort((a, b) => Number(a.sortOrder ?? 999999) - Number(b.sortOrder ?? 999999));
+          $("adminSites").innerHTML = adminListings.length ? adminListings.map(x => `<div class="item admin-sort-item" draggable="true" data-sort-id="${x.id}"><strong>⠿ ${esc(x.name)}</strong> <span class="badge">${x.type==="website"?"Website":"Discord"}</span><div class="small">${esc(x.url)}</div><button onclick="editSite('${x.id}')">Edit</button> <button class="danger" onclick="deleteSite('${x.id}')">Delete</button></div>`).join("") : "No listings.";
+          enableAdminDragSort();
+          let ns = await db.collection("announcements").orderBy("createdAt", "desc").limit(50).get();
+          $("adminNews").innerHTML = ns.docs.map(d => `<div class="item">${esc(d.data().title)} <button onclick="editNews('${d.id}')">Edit</button> <button class="danger" onclick="deleteNews('${d.id}')">Delete</button></div>`).join("");
+          let su = await db.collection("suggestions").orderBy("createdAt", "desc").limit(50).get();
+          $("adminSuggestions").innerHTML = su.empty ? "No suggestions." : su.docs.map(d => {
+            let x = d.data();
+            return `<div class="item"><strong>${esc(x.name)}</strong> <span class="badge">${x.type==="website"?"Website":"Discord"}</span> <span class="badge">${esc(x.status)}</span><div>${esc(x.url)}</div>${x.image?`<img src="${esc(x.image)}" alt="Submission cover" style="width:100px;height:65px;object-fit:cover;border-radius:8px;margin:7px 0">`:""}<div class="small">${esc(x.description||"")}</div>${x.status==="pending"?`<button class="primary" onclick="approveSuggestion('${d.id}')">Approve</button> <button class="danger" onclick="rejectSuggestion('${d.id}')">Reject</button>`:""}<button class="danger" onclick="deleteSuggestion('${d.id}')">Delete permanently</button></div>`
+          }).join("");
+          let rr = await db.collection("reports").orderBy("createdAt", "desc").limit(50).get();
+          $("adminReports").innerHTML = rr.empty ? "No reports." : rr.docs.map(d => {
+            let x = d.data();
+            return `<div class="item"><strong>${esc(x.type||"Report")}</strong> <span class="badge">${esc(x.status)}</span><p>${esc(x.details)}</p><div class="small">${esc(x.site||"")}</div><button onclick="closeReport('${d.id}')">Mark reviewed</button> <button class="danger" onclick="deleteReport('${d.id}')">Delete</button></div>`
+          }).join("");
+          let vv = await db.collection("visits").get();
+          $("adminStats").textContent = "Recorded website visits: " + vv.size;
+        } catch (e) {
+          console.error(e);
+          $("adminStats").textContent = "Admin data could not load: " + e.message
+        }
+      }
+      window.deleteSite = async id => {
+        if (await f3gzConfirm("Delete this website?", {
+            danger: true,
+            confirmText: "Delete"
+          })) {
+          await db.collection("websites").doc(id).delete();
+          await loadWebsites();
+          loadAdmin()
+        }
+      };
+      window.deleteNews = async id => {
+        if (await f3gzConfirm("Delete this announcement?", {
+            danger: true,
+            confirmText: "Delete"
+          })) {
+          await db.collection("announcements").doc(id).delete();
+          await loadNews();
+          loadAdmin()
+        }
+      };
+      window.editNews = async id => {
+        try {
+          const ref = db.collection("announcements").doc(id),
+            snap = await ref.get();
+          if (!snap.exists) return;
+          const x = snap.data();
+          const title = await f3gzPrompt("Edit announcement title:", x.title || "");
+          if (title === null) return;
+          const text = await f3gzPrompt("Edit announcement message:", x.text || "");
+          if (text === null) return;
+          const category = await f3gzPrompt("Category:", x.category || "Update");
+          if (category === null) return;
+          await ref.update({
+            title: title.trim(),
+            text: text.trim(),
+            category: category.trim()
+          });
+          await loadNews();
+          await loadAdmin();
+          toast("Announcement updated.")
+        } catch (e) {
+          toast("Could not edit announcement: " + e.message)
+        }
+      };
+      window.editSite = async id => {
+        try {
+          const snap = await db.collection("websites").doc(id).get();
+          if (!snap.exists) return;
+          const x = snap.data();
+          $("editSiteId").value = id;
+          $("editSiteType").value = x.type || "discord";
+          $("editSiteName").value = x.name || "";
+          $("editSiteUrl").value = x.url || "";
+          $("editSiteCategories").value = (Array.isArray(x.categories) ? x.categories : [x.category || "Other"]).join(", ");
+          $("editSiteDescription").value = x.description || "";
+          $("editSiteFeatured").checked = !!x.featured;
+          $("editSiteImage").value = "";
+          $("editSiteRemoveImage").checked = false;
+          msg("editSiteStatus", "");
+          $("editSiteModal").classList.remove("hidden")
+        } catch (e) {
+          toast("Could not open server editor: " + e.message)
+        }
+      };
+      window.closeEditSite = () => $("editSiteModal").classList.add("hidden");
+      $("saveEditSite").onclick = async () => {
+        const id = $("editSiteId").value,
+          name = $("editSiteName").value.trim(),
+          url = $("editSiteUrl").value.trim(),
+          categories = [...new Set($("editSiteCategories").value.split(",").map(v => v.trim()).filter(Boolean))],
+          description = $("editSiteDescription").value.trim();
+        if (!name) return msg("editSiteStatus", "Enter a server name.");
+        if (!validUrl(url)) return msg("editSiteStatus", "Enter a valid http(s) URL.");
+        try {
+          $("saveEditSite").disabled = true;
+          msg("editSiteStatus", "Saving changes…");
+          const ref = db.collection("websites").doc(id),
+            snap = await ref.get();
+          if (!snap.exists) throw Error("This server no longer exists.");
+          let image = snap.data().image || "";
+          if ($("editSiteRemoveImage").checked) image = "";
+          if ($("editSiteImage").files[0]) image = await compressImage($("editSiteImage").files[0]);
+          await ref.update({
+            type: $("editSiteType").value,
+            name,
+            url,
+            categories: categories.length ? categories : ["Other"],
+            category: categories[0] || "Other",
+            description,
+            image,
+            featured: $("editSiteFeatured").checked
+          });
+          closeEditSite();
+          await loadWebsites();
+          await loadAdmin()
+        } catch (e) {
+          msg("editSiteStatus", "Could not save: " + e.message)
+        } finally {
+          $("saveEditSite").disabled = false
+        }
+      };
+      /* CREATED BY F3GZ  */
+      window.approveSuggestion = async id => {
+        try {
+          let r = await db.collection("suggestions").doc(id).get(),
+            x = r.data();
+          if (!x) return;
+          if (x.status !== "pending") return toast("This submission has already been reviewed.");
+          await db.collection("websites").add({
+            type: x.type === "website" ? "website" : "discord",
+            name: x.name,
+            url: x.url,
+            category: x.category || "Other",
+            categories: [x.category || "Other"],
+            description: x.description || "",
+            image: x.image || "",
+            featured: false,
+            visits: 0,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await r.ref.update({
+            status: "approved"
+          });
+          await loadWebsites();
+          await loadAdmin();
+          toast("Submission approved and published.", "success")
+        } catch (e) {
+          toast("Could not approve: " + e.message)
+        }
+      };
+      window.rejectSuggestion = async id => {
+        if (await f3gzConfirm("Mark this suggestion as rejected? It will remain in the list.", {
+            confirmText: "Reject"
+          })) {
+          await db.collection("suggestions").doc(id).update({
+            status: "rejected"
+          });
+          loadAdmin()
+        }
+      };
+      window.deleteSuggestion = async id => {
+        if (await f3gzConfirm("Permanently delete this suggestion? This cannot be undone.", {
+            danger: true,
+            confirmText: "Delete permanently"
+          })) {
+          try {
+            await db.collection("suggestions").doc(id).delete();
+            await loadAdmin()
+          } catch (e) {
+            toast("Could not delete suggestion: " + e.message)
+          }
+        }
+      };
+      window.closeReport = async id => {
+        await db.collection("reports").doc(id).update({
+          status: "reviewed"
+        });
+        loadAdmin()
+      };
+      window.deleteReport = async id => {
+        if (await f3gzConfirm("Delete this report?", {
+            danger: true,
+            confirmText: "Delete"
+          })) {
+          await db.collection("reports").doc(id).delete();
+          loadAdmin()
+        }
+      };
+
+      /* CREATED BY F3GZ  */
+      let activeCommentPost = null,
+        commentsUnsub = null,
+        postWatchers = {};
+      const POST_EMOJIS = ["❤️", "🔥", "😂", "😍", "👏", "💯", "😮", "😢"];
+
+      function watchPostEngagement(postId) {
+        if (postWatchers[postId]) return;
+        const base = db.collection("announcements").doc(postId);
+        base.collection("comments").onSnapshot(cs => {
+          const b = document.querySelector(`#postEngage-${postId} button:nth-child(2)`);
+          if (b) b.innerHTML = `💬 Comments (${cs.size})`
+        }, e => console.warn(e));
+        postWatchers[postId] = base.collection("reactions").onSnapshot(s => {
+          const mine = s.docs.find(d => d.id === auth.currentUser?.uid);
+          const count = s.size;
+          const b = document.querySelector(`#postLikeCount-${postId}`);
+          if (b) b.textContent = count;
+          const strip = document.querySelector(`#postReactions-${postId}`);
+          if (strip) {
+            const totals = {};
+            s.docs.forEach(d => {
+              const e = d.data().emoji || "❤️";
+              totals[e] = (totals[e] || 0) + 1
+            });
+            strip.innerHTML = Object.entries(totals).map(([e, n]) => `<button class="reaction-btn ${mine?.data().emoji===e?"active":""}" onclick="setPostReaction('${postId}','${e}')">${e} ${n}</button>`).join("")
+          }
+        }, e => console.warn("Post reactions", e));
+      }
+      window.togglePostLike = async id => {
+        try {
+          await ensureAuth();
+          const ref = db.collection("announcements").doc(id).collection("reactions").doc(auth.currentUser.uid);
+          const d = await ref.get();
+          if (d.exists && d.data().emoji === "❤️") await ref.delete();
+          else await ref.set({
+            uid: auth.currentUser.uid,
+            emoji: "❤️",
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+        } catch (e) {
+          toast("Could not like post: " + e.message)
+        }
+      };
+      window.setPostReaction = async (id, emoji) => {
+        try {
+          await ensureAuth();
+          await db.collection("announcements").doc(id).collection("reactions").doc(auth.currentUser.uid).set({
+            uid: auth.currentUser.uid,
+            emoji,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+        } catch (e) {
+          toast("Could not react: " + e.message)
+        }
+      };
+      window.showPostReactions = id => {
+        const strip = document.getElementById("postReactions-" + id);
+        if (!strip) return;
+        strip.innerHTML = POST_EMOJIS.map(e => `<button class="reaction-btn" onclick="setPostReaction('${id}','${e}')">${e}</button>`).join("")
+      };
+      window.closeComments = () => {
+        if (commentsUnsub) {
+          commentsUnsub();
+          commentsUnsub = null
+        }
+        activeCommentPost = null;
+        $("commentsModal").classList.add("hidden");
+        $("commentInput").value = ""
+      };
+      window.openComments = async id => {
+        try {
+          await ensureAuth();
+          activeCommentPost = id;
+          $("commentsTitle").textContent = "Comments";
+          $("commentsList").innerHTML = '<div class="empty">Loading comments…</div>';
+          $("commentsModal").classList.remove("hidden");
+          if (commentsUnsub) commentsUnsub();
+          commentsUnsub = db.collection("announcements").doc(id).collection("comments").orderBy("createdAt", "asc").onSnapshot(s => {
+            const rows = s.docs;
+            $("commentsList").innerHTML = rows.length ? rows.map(d => {
+              const c = d.data();
+              return `<div class="comment"><strong>${esc(c.username||"Guest")}</strong><div>${esc(c.text)}</div><div class="post-actions"><button onclick="toggleCommentLike('${id}','${d.id}')"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-2 7a2 2 0 0 1-2 2H7"/></svg> Like <span id="commentLikeCount-${d.id}">…</span></button><button onclick="showCommentReactions('${id}','${d.id}')">😀 React</button></div><div id="commentReactions-${d.id}" class="reaction-strip"></div></div>`
+            }).join("") : '<div class="empty">Be the first to comment.</div>';
+            rows.forEach(d => watchCommentEngagement(id, d.id))
+          }, e => {
+            $("commentsList").textContent = "Could not load comments: " + e.message
+          });
+        } catch (e) {
+          toast("Could not open comments: " + e.message)
+        }
+      };
+      window.sendComment = async () => {
+        const text = $("commentInput").value.trim();
+        if (!text || !activeCommentPost) return;
+        if (!guestProfile && !isAdmin) {
+          msg("commentStatus", "Your guest account is still loading. Please wait a moment and try again.");
+          return
+        }
+        if (!isAdmin && containsLink(text)) {
+          msg("commentStatus", "Links are not allowed in comments. Use Suggestions instead.");
+          return
+        }
+        try {
+          await ensureAuth();
+          await db.collection("announcements").doc(activeCommentPost).collection("comments").add({
+            uid: auth.currentUser.uid,
+            username: isAdmin ? "Admin" : guestProfile.username,
+            text,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          $("commentInput").value = "";
+          msg("commentStatus", "")
+        } catch (e) {
+          msg("commentStatus", "Could not comment: " + e.message)
+        }
+      };
+      $("sendComment").onclick = () => window.sendComment();
+      $("commentInput").addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          window.sendComment()
+        }
+      });
+      $("commentEmoji").onclick = async () => {
+        const pick = await f3gzPrompt("Choose an emoji: ❤️ 🔥 😂 😍 👏 💯 😮 😢", "❤️");
+        if (pick) {
+          const input = $("commentInput");
+          input.value += pick;
+          input.focus()
+        }
+      };
+      let commentWatchers = {};
+
+      function watchCommentEngagement(postId, commentId) {
+        if (commentWatchers[commentId]) return;
+        const ref = db.collection("announcements").doc(postId).collection("comments").doc(commentId).collection("reactions");
+        commentWatchers[commentId] = ref.onSnapshot(s => {
+          const mine = s.docs.find(d => d.id === auth.currentUser?.uid),
+            count = s.docs.filter(d => (d.data().emoji || "❤️") === "❤️").length,
+            b = document.getElementById("commentLikeCount-" + commentId);
+          if (b) b.textContent = count;
+          const strip = document.getElementById("commentReactions-" + commentId);
+          if (strip) {
+            const totals = {};
+            s.docs.forEach(d => {
+              const e = d.data().emoji || "❤️";
+              totals[e] = (totals[e] || 0) + 1
+            });
+            strip.innerHTML = Object.entries(totals).map(([e, n]) => `<button class="reaction-btn ${mine?.data().emoji===e?"active":""}" onclick="setCommentReaction('${postId}','${commentId}','${e}')">${e} ${n}</button>`).join("")
+          }
+        }, e => console.warn(e))
+      }
+      window.toggleCommentLike = async (postId, commentId) => {
+        try {
+          await ensureAuth();
+          const ref = db.collection("announcements").doc(postId).collection("comments").doc(commentId).collection("reactions").doc(auth.currentUser.uid),
+            d = await ref.get();
+          if (d.exists && d.data().emoji === "❤️") await ref.delete();
+          else await ref.set({
+            uid: auth.currentUser.uid,
+            emoji: "❤️",
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+        } catch (e) {
+          toast("Could not like comment: " + e.message)
+        }
+      };
+      window.setCommentReaction = async (postId, commentId, emoji) => {
+        try {
+          await ensureAuth();
+          await db.collection("announcements").doc(postId).collection("comments").doc(commentId).collection("reactions").doc(auth.currentUser.uid).set({
+            uid: auth.currentUser.uid,
+            emoji,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          })
+        } catch (e) {
+          toast("Could not react: " + e.message)
+        }
+      };
+      window.showCommentReactions = (postId, commentId) => {
+        const strip = document.getElementById("commentReactions-" + commentId);
+        if (strip) strip.innerHTML = POST_EMOJIS.map(e => `<button class="reaction-btn" onclick="setCommentReaction('${postId}','${commentId}','${e}')">${e}</button>`).join("")
+      };
+
+      /* CREATED BY F3GZ — owner-managed custom ranks and permission definitions. */
+      const F3GZ_PERMISSION_LABELS = {
+        manageServers: "Manage servers",
+        manageAnnouncements: "Manage announcements",
+        reviewSuggestions: "Review suggestions",
+        reviewReports: "Review reports",
+        viewAnalytics: "View visitor activity",
+        manageRanks: "Manage ranks",
+        moderateChat: "Moderate community chat",
+        manageProfiles: "Manage member profiles"
+      };
+
+      function rankPermissionInputs(target, selected = {}) {
+        const root = $(target);
+        if (!root) return;
+        root.innerHTML = Object.entries(F3GZ_PERMISSION_LABELS).map(([key, label]) => `<label class="permission-option"><input type="checkbox" value="${key}" ${selected[key]?"checked":""}>${label}</label>`).join("");
+      }
+
+      function readRankPermissions(target) {
+        const root = $(target),
+          out = {};
+        if (root) root.querySelectorAll('input[type="checkbox"]').forEach(i => out[i.value] = i.checked);
+        return out;
+      }
+      async function loadRanks() {
+        if (!isAdmin) return;
+        try {
+          const snap = await db.collection("ranks").orderBy("createdAt", "asc").get();
+          $("rankList").innerHTML = snap.empty ? '<div class="empty">No custom ranks yet. Create your first rank above.</div>' : snap.docs.map(d => {
+            const r = d.data(),
+              color = /^#[0-9a-f]{6}$/i.test(r.color || "") ? r.color : "#e34b55";
+            const count = Object.values(r.permissions || {}).filter(Boolean).length;
+            return `<div class="rank-row"><div><span class="rank-pill" style="background:${color}22;color:${color};border:1px solid ${color}66">${esc(r.name||"Unnamed rank")}</span><div class="small">${count} enabled permissions</div></div><div class="row" style="flex:0 0 auto"><button type="button" onclick="editRank('${d.id}')">Edit permissions</button><button type="button" class="danger" onclick="deleteRank('${d.id}')">Delete</button></div></div>`;
+          }).join("");
+        } catch (e) {
+          $("rankList").textContent = "Could not load ranks: " + e.message
+        }
+      }
+      $("createRank").onclick = async () => {
+        if (!isAdmin) return;
+        const name = $("newRankName").value.trim();
+        if (!name) return msg("rankStatus", "Enter a rank name.");
+        try {
+          $("createRank").disabled = true;
+          await db.collection("ranks").add({
+            name,
+            color: $("newRankColor").value,
+            permissions: readRankPermissions("newRankPermissions"),
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            createdBy: auth.currentUser.uid
+          });
+          $("newRankName").value = "";
+          rankPermissionInputs("newRankPermissions");
+          msg("rankStatus", "Rank created.");
+          toast("Custom rank created.");
+          await loadRanks();
+        } catch (e) {
+          msg("rankStatus", "Could not create rank: " + e.message)
+        } finally {
+          $("createRank").disabled = false
+        }
+      };
+      window.editRank = async id => {
+        if (!isAdmin) return;
+        try {
+          const ref = db.collection("ranks").doc(id),
+            snap = await ref.get();
+          if (!snap.exists) return;
+          const r = snap.data(),
+            host = $("f3gzDialogHost"),
+            wrap = document.createElement("div");
+          wrap.className = "f3gz-dialog-backdrop";
+          const card = document.createElement("div");
+          card.className = "f3gz-dialog";
+          card.style.maxHeight = "88svh";
+          card.style.overflow = "auto";
+          const title = document.createElement("h3");
+          title.textContent = "Edit rank";
+          card.append(title);
+          const nameLabel = document.createElement("label");
+          nameLabel.textContent = "Rank name";
+          nameLabel.className = "field";
+          const nameInput = document.createElement("input");
+          nameInput.maxLength = 32;
+          nameInput.value = r.name || "";
+          nameLabel.append(nameInput);
+          card.append(nameLabel);
+          const colorLabel = document.createElement("label");
+          colorLabel.textContent = "Badge color";
+          colorLabel.className = "field";
+          const colorInput = document.createElement("input");
+          colorInput.type = "color";
+          colorInput.value = /^#[0-9a-f]{6}$/i.test(r.color || "") ? r.color : "#e34b55";
+          colorInput.style.width = "76px";
+          colorInput.style.height = "44px";
+          colorInput.style.padding = "4px";
+          colorLabel.append(colorInput);
+          card.append(colorLabel);
+          const permTitle = document.createElement("p");
+          permTitle.textContent = "Choose the permissions this rank should have.";
+          card.append(permTitle);
+          const grid = document.createElement("div");
+          grid.className = "permission-grid";
+          Object.entries(F3GZ_PERMISSION_LABELS).forEach(([key, label]) => {
+            const item = document.createElement("label");
+            item.className = "permission-option";
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = !!r.permissions?.[key];
+            checkbox.dataset.permission = key;
+            item.append(checkbox, document.createTextNode(label));
+            grid.append(item);
+          });
+          card.append(grid);
+          const actions = document.createElement("div");
+          actions.className = "f3gz-dialog-actions";
+          const cancel = document.createElement("button");
+          cancel.type = "button";
+          cancel.textContent = "Cancel";
+          const save = document.createElement("button");
+          save.type = "button";
+          save.className = "primary";
+          save.textContent = "Save rank";
+          const close = () => wrap.remove();
+          cancel.onclick = close;
+          save.onclick = async () => {
+            const name = nameInput.value.trim();
+            if (!name) {
+              toast("Enter a rank name.", "error");
+              nameInput.focus();
+              return
+            }
+            const permissions = {};
+            grid.querySelectorAll("input").forEach(box => permissions[box.dataset.permission] = box.checked);
+            save.disabled = true;
+            save.textContent = "Saving…";
+            try {
+              await ref.update({
+                name,
+                color: colorInput.value,
+                permissions,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              });
+              close();
+              toast("Rank and permissions updated.");
+              await loadRanks()
+            } catch (e) {
+              save.disabled = false;
+              save.textContent = "Save rank";
+              toast("Could not update rank: " + e.message, "error")
+            }
+          };
+          actions.append(cancel, save);
+          card.append(actions);
+          wrap.append(card);
+          wrap.addEventListener("click", e => {
+            if (e.target === wrap) close()
+          });
+          host.append(wrap);
+          nameInput.focus();
+        } catch (e) {
+          toast("Could not edit rank: " + e.message, "error")
+        }
+      };
+      window.deleteRank = async id => {
+        if (!isAdmin) return;
+        if (!await f3gzConfirm("Delete this custom rank? This does not delete member accounts.", {
+            danger: true,
+            confirmText: "Delete rank"
+          })) return;
+        try {
+          await db.collection("ranks").doc(id).delete();
+          toast("Rank deleted.");
+          await loadRanks()
+        } catch (e) {
+          toast("Could not delete rank: " + e.message, "error")
+        }
+      };
+      rankPermissionInputs("newRankPermissions");
+
+      function applyTheme(theme) {
+        theme = theme === "black" ? "black" : "blue";
+        document.body.dataset.theme = theme;
+        localStorage.setItem("f3gz_theme", theme);
+        $("themeToggle").textContent = "Theme: " + (theme === "blue" ? "Blue" : "Black");
+      }
+      $("themeToggle").onclick = () => applyTheme(document.body.dataset.theme === "blue" ? "black" : "blue");
+      applyTheme(localStorage.getItem("f3gz_theme") || "blue");
+      loadWebsites();
+      loadNews();
+      setDirectoryType("discord");
+      /* CREATED BY F3GZ  */
+      const F3GZ_ICON_SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+      const F3GZ_ICON_MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2z"/></svg>';
+      let guestProfile = null;
+      let presenceUnsub = null,
+        presenceHeartbeat = null,
+        presenceUid = null;
+      let recentChatActivity = {};
+      const usernamePattern = /^[A-Za-z][A-Za-z0-9_]{5,23}$/;
+      /* SSD XXD XQQD  */
+      const containsLink = text => /(https?:\/\/|www\.|\b(?:discord\.gg|discordapp\.com\/invite)\b|\b[a-z0-9-]+\.(?:com|net|org|gg|io|co|dev|app|xyz|me|tv|site|info|biz)\b)/i.test(String(text || ""));
+
+      function showGate(admin = false) {
+        $("accountGate").classList.remove("hidden");
+        $("guestRegister").classList.toggle("hidden", admin);
+        $("adminGate").classList.toggle("hidden", !admin);
+        $("gateActions").classList.toggle("hidden", admin)
+      }
+
+      function hideGate() {
+        $("accountGate").classList.add("hidden")
+      }
+
+      function safeDate(v) {
+        return v && v.toDate ? v.toDate().toLocaleString() : "Just now"
+      }
+
+      function userLabel() {
+        return guestProfile?.username || "Guest"
+      }
+
+      function syncProfileUI() {
+        if (guestProfile) {
+          $("profileButton").classList.remove("hidden");
+          $("profileButton").textContent = "@" + guestProfile.username;
+        } else {
+          $("profileButton").classList.add("hidden");
+        }
+      }
+      $("profileButton").onclick = () => {
+        if (guestProfile) openUserProfile(guestProfile.uid)
+      };
+      $("showAdminLogin").onclick = () => showGate(true);
+      $("backToGuest").onclick = () => showGate(false);
+      async function createGuestProfile() {
+        const raw = $("guestUsername").value.trim();
+        if (!usernamePattern.test(raw)) {
+          msg("guestStatus", "Use 6–24 standard English letters/numbers/underscores. Start with a letter; no fancy Unicode fonts.");
+          return
+        }
+        const normalized = raw.toLowerCase(),
+          uid = auth.currentUser?.uid;
+        if (!uid || !auth.currentUser.isAnonymous) {
+          msg("guestStatus", "Guest authentication is not ready. Refresh and try again.");
+          return
+        }
+        msg("guestStatus", "Checking username...");
+        try {
+          const profileRef = db.collection("profiles").doc(uid),
+            keyRef = db.collection("usernameKeys").doc(normalized);
+          await db.runTransaction(async tx => {
+            const [p, k] = await Promise.all([tx.get(profileRef), tx.get(keyRef)]);
+            if (p.exists) {
+              throw Error("This account already has a guest username.")
+            }
+            if (k.exists) {
+              throw Error("That username is already taken. Try another.")
+            }
+            tx.set(keyRef, {
+              uid,
+              username: raw,
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            tx.set(profileRef, {
+              uid,
+              username: raw,
+              usernameLower: normalized,
+              accountType: "guest",
+              createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+          });
+          guestProfile = {
+            uid,
+            username: raw,
+            usernameLower: normalized,
+            accountType: "guest"
+          };
+          startPresence(uid, raw);
+          localStorage.setItem("f3gz_chat_name", raw);
+          $("chatUsername").value = raw;
+          hideGate();
+          syncProfileUI();
+          msg("chatStatus", "");
+          $("chatLogin").classList.add("hidden");
+          $("chatRoom").classList.remove("hidden");
+          $("chatAs").textContent = "Chatting as " + raw;
+          startChat();
+        } catch (e) {
+          msg("guestStatus", e.message || "Could not create guest profile.")
+        }
+      }
+      $("createGuest").onclick = createGuestProfile;
+      $("gateAdminLogin").onclick = async () => {
+        const email = $("gateAdminEmail").value.trim(),
+          password = $("gateAdminPassword").value;
+        if (!email || !password) return msg("gateAdminStatus", "Enter your admin email and password.");
+        try {
+          const r = await auth.signInWithEmailAndPassword(email, password);
+          if (r.user.email?.toLowerCase() !== ADMIN_EMAIL) {
+            await auth.signOut();
+            return msg("gateAdminStatus", "This is not the configured admin account.")
+          }
+          $("gateAdminPassword").value = "";
+          hideGate();
+          const b = document.querySelector('[data-tab="admin"]');
+          if (b) b.classList.remove("hidden");
+          document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+          $("admin").classList.add("active");
+          isAdmin = true;
+          $("adminLogin").classList.add("hidden");
+          $("adminArea").classList.remove("hidden");
+          showAdminPage("home");
+          loadAdmin();
+        } catch (e) {
+          msg("gateAdminStatus", "Admin login failed: " + e.message)
+        }
+      };
+      auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+      auth.onAuthStateChanged(async user => {
+        const adminNavEl = document.querySelector(".admin-nav");
+        const signedAdmin = !!(user && !user.isAnonymous && user.email?.toLowerCase() === ADMIN_EMAIL);
+        if (adminNavEl) adminNavEl.classList.toggle("hidden", !signedAdmin);
+        if (!user) return;
+
+        if (!user.isAnonymous) {
+          const ok = user.email?.toLowerCase() === ADMIN_EMAIL;
+          if (ok) {
+            guestProfile = null;
+            hideGate();
+            const b = document.querySelector('[data-tab="admin"]');
+            if (b) b.classList.remove("hidden");
+            startPresence(user.uid, "F3GZ");
+          }
+          return;
+        }
+        try {
+          const p = await db.collection("profiles").doc(user.uid).get();
+          if (p.exists) {
+            guestProfile = p.data();
+            startPresence(user.uid, guestProfile.username);
+            localStorage.setItem("f3gz_chat_name", guestProfile.username);
+            $("chatUsername").value = guestProfile.username;
+            hideGate();
+            syncProfileUI();
+            $("chatLogin").classList.add("hidden");
+            $("chatRoom").classList.remove("hidden");
+            $("chatAs").textContent = "Chatting as " + guestProfile.username;
+            startChat();
+          } else {
+            guestProfile = null;
+            syncProfileUI();
+            showGate(false)
+          }
+        } catch (e) {
+          msg("guestStatus", "Could not load your guest profile: " + e.message);
+          showGate(false)
+        }
+      });
+      /* F3GZ LIVE MEMBER PRESENCE */
+      function presenceTime(value) {
+        if (value && typeof value.toMillis === "function") return value.toMillis();
+        if (value && typeof value.seconds === "number") return value.seconds * 1000;
+        return 0;
+      }
+
+      function renderOnlineMembers(snapshot) {
+        const now = Date.now(),
+          active = [];
+        snapshot.forEach(doc => {
+          const d = doc.data(),
+            seen = presenceTime(d.lastSeen);
+          if (d.online !== false && seen && now - seen < 90000 && d.uid && d.username) {
+            active.push({
+              uid: d.uid,
+              username: d.username,
+              lastSeen: seen,
+              activity: recentChatActivity[d.uid] || 0
+            });
+          }
+        });
+        active.sort((a, b) => b.activity - a.activity || b.lastSeen - a.lastSeen);
+        $("onlineCount").textContent = active.length + " online";
+        $("onlineUsers").innerHTML = active.length ?
+          active.slice(0, 16).map(u => `<button type="button" class="online-user" onclick="openUserProfile('${u.uid}')" style="text-align:left;width:100%"><span class="online-dot" aria-hidden="true"></span><div style="min-width:0"><div class="online-user-name">${esc(u.username)}${u.uid===auth.currentUser?.uid?" (you)":""}</div><div class="online-user-meta">${u.activity?u.activity+" recent chat message"+(u.activity===1?"":"s"):"Online now"} · View profile</div></div></button>`).join("") :
+          '<div class="empty" style="grid-column:1/-1;padding:16px">No one else is online right now. Be the first to say hello!</div>';
+      }
+
+      function closeMemberProfile() {
+        $("memberProfileModal").classList.add("hidden");
+        $("memberProfileEditor").classList.add("hidden");
+        $("memberProfileStatus").textContent = ""
+      }
+      window.closeMemberProfile = closeMemberProfile;
+      window.toggleMemberProfileEditor = (show) => {
+        $("memberProfileEditor").classList.toggle("hidden", !show);
+        if (show) {
+          $("editProfileDisplayName").focus()
+        }
+      };
+      window.openUserProfile = async uid => {
+        if (!uid) return;
+        const modal = $("memberProfileModal");
+        modal.classList.remove("hidden");
+        $("memberProfileName").textContent = "Loading profile…";
+        $("memberProfileUsername").textContent = "";
+        $("memberProfileBio").textContent = "";
+        $("memberProfileEditor").classList.add("hidden");
+        $("editMemberProfile").classList.add("hidden");
+        $("memberProfileRank").classList.add("hidden");
+        try {
+          const snap = await db.collection("profiles").doc(uid).get();
+          if (!snap.exists) {
+            $("memberProfileName").textContent = "Profile unavailable";
+            $("memberProfileBio").textContent = "This member has not created a profile yet.";
+            return
+          }
+          const p = snap.data(),
+            own = auth.currentUser && auth.currentUser.uid === uid;
+          const username = String(p.username || "Member"),
+            display = String(p.displayName || username);
+          $("memberProfileName").textContent = display;
+          $("memberProfileUsername").textContent = "@" + username;
+          $("memberProfileBio").textContent = p.bio || "No bio yet.";
+          $("memberProfileAvatar").src = p.avatar || ("data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#29364a"/><text x="50" y="62" text-anchor="middle" font-size="42" fill="white" font-family="Arial">${username.charAt(0).toUpperCase()}</text></svg>`));
+          $("memberProfileBanner").style.backgroundImage = p.banner ? `url("${p.banner}")` : "linear-gradient(135deg,#263e60,#121a27)";
+          if (p.rank) {
+            $("memberProfileRank").textContent = String(p.rank);
+            $("memberProfileRank").classList.remove("hidden")
+          }
+          if (own) {
+            $("editMemberProfile").classList.remove("hidden");
+            $("editProfileDisplayName").value = p.displayName || "";
+            $("editProfileBio").value = p.bio || "";
+            toggleMemberProfileEditor(false)
+          }
+          modal.dataset.uid = uid;
+        } catch (e) {
+          $("memberProfileName").textContent = "Could not load profile";
+          $("memberProfileBio").textContent = e.message || "Please try again."
+        }
+      };
+      $("saveMemberProfile").onclick = async () => {
+        const uid = modalUid = $("memberProfileModal").dataset.uid;
+        if (!uid || !auth.currentUser || auth.currentUser.uid !== uid) return msg("memberProfileStatus", "You can only edit your own profile.");
+        const displayName = $("editProfileDisplayName").value.trim(),
+          bio = $("editProfileBio").value.trim();
+        if (displayName.length < 1) return msg("memberProfileStatus", "Enter a display name.");
+        try {
+          const old = guestProfile || ((await db.collection("profiles").doc(uid).get()).data() || {});
+          let avatar = old.avatar || "",
+            banner = old.banner || "";
+          if ($("editProfileAvatar").files[0]) avatar = await compressImage($("editProfileAvatar").files[0]);
+          if ($("editProfileBanner").files[0]) banner = await compressImage($("editProfileBanner").files[0]);
+          await db.collection("profiles").doc(uid).update({
+            displayName,
+            bio,
+            avatar,
+            banner,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          if (guestProfile) guestProfile = {
+            ...guestProfile,
+            displayName,
+            bio,
+            avatar,
+            banner
+          };
+          $("editProfileAvatar").value = "";
+          $("editProfileBanner").value = "";
+          msg("memberProfileStatus", "Profile saved!");
+          await openUserProfile(uid);
+          toast("Profile updated.");
+        } catch (e) {
+          msg("memberProfileStatus", "Could not save profile: " + e.message)
+        }
+      };
+
+      function startPresence(uid, username) {
+        if (!uid || !username) return;
+        if (presenceUid === uid && presenceHeartbeat) return;
+        stopPresence();
+        presenceUid = uid;
+        const ref = db.collection("presence").doc(uid);
+        const heartbeat = async () => {
+          if (document.visibilityState === "hidden") return;
+          try {
+            await ref.set({
+              uid,
+              username: String(username).slice(0, 24),
+              online: true,
+              lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+            }, {
+              merge: true
+            });
+          } catch (e) {
+            console.warn("Presence heartbeat failed:", e.message);
+            $("onlineCount").textContent = "Presence unavailable";
+          }
+        };
+        heartbeat();
+        presenceHeartbeat = setInterval(heartbeat, 30000);
+        presenceUnsub = db.collection("presence").onSnapshot(renderOnlineMembers, e => {
+          console.warn("Online member list unavailable:", e.message);
+          $("onlineCount").textContent = "Unavailable";
+          $("onlineUsers").innerHTML = '<div class="empty" style="grid-column:1/-1">Could not load online members. Check the Firestore presence rules.</div>';
+        });
+      }
+
+      function stopPresence() {
+        if (presenceHeartbeat) clearInterval(presenceHeartbeat);
+        if (presenceUnsub) presenceUnsub();
+        presenceHeartbeat = null;
+        presenceUnsub = null;
+        presenceUid = null;
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && presenceUid && auth.currentUser) {
+          const uid = presenceUid;
+          const username = guestProfile?.username || (isAdmin ? "F3GZ" : "Member");
+          db.collection("presence").doc(uid).set({
+            uid,
+            username,
+            online: true,
+            lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+          }, {
+            merge: true
+          }).catch(() => {});
+        }
+      });
+      window.addEventListener("pagehide", () => {
+        stopPresence()
+      });
+      /* CREATED BY F3GZ  */
+      function startChat() {
+        if (chatUnsub) chatUnsub();
+        chatUnsub = db.collection("chat").orderBy("createdAt", "desc").limit(80).onSnapshot(s => {
+          const chatDocs = s.docs.map(d => d.data());
+          recentChatActivity = {};
+          chatDocs.forEach(m => {
+            if (m.uid) recentChatActivity[m.uid] = (recentChatActivity[m.uid] || 0) + 1;
+          });
+          $("messages").innerHTML = chatDocs.reverse().map(m => `<div class="chatmsg"><strong>${esc(m.username)}</strong><div>${esc(m.text)}</div><div class="small">${m.createdAt?.toDate?m.createdAt.toDate().toLocaleTimeString():""}</div></div>`).join("");
+          if (presenceUnsub) {
+            db.collection("presence").get().then(renderOnlineMembers).catch(() => {});
+          }
+          $("messages").scrollTop = $("messages").scrollHeight;
+        }, e => msg("chatStatus", "Chat error: " + e.message));
+      }
+      async function joinChat() {
+        if (!guestProfile) {
+          showGate(false);
+          return
+        }
+        $("chatLogin").classList.add("hidden");
+        $("chatRoom").classList.remove("hidden");
+        $("chatAs").textContent = "Chatting as " + guestProfile.username;
+        startChat();
+      }
+      $("joinChat").onclick = joinChat;
+      $("changeName").classList.add("hidden");
+      async function sendChat() {
+        const t = $("chatText").value.trim();
+        if (!t) return;
+        if (!guestProfile) {
+          showGate(false);
+          return
+        }
+        if (!isAdmin && containsLink(t)) return msg("chatStatus", "Links are not allowed in chat. Submit them through Suggestions for admin review.");
+        try {
+          await db.collection("chat").add({
+            uid: auth.currentUser.uid,
+            username: guestProfile.username,
+            text: t,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          $("chatText").value = "";
+          msg("chatStatus", "")
+        } catch (e) {
+          msg("chatStatus", "Could not send: " + e.message)
+        }
+      }
+      $("sendChat").onclick = sendChat;
+      const F3GZ_THEMES = ["red", "blue", "purple", "green", "orange", "black", "light"];
+      const F3GZ_THEME_NAMES = {
+        red: "Red",
+        blue: "Ocean Blue",
+        purple: "Purple",
+        green: "Emerald",
+        orange: "Sunset",
+        black: "Black",
+        light: "Light"
+      };
+      applyTheme = function(theme) {
+        if (!F3GZ_THEMES.includes(theme)) theme = "red";
+        document.body.dataset.theme = theme;
+        localStorage.setItem("f3gz_theme", theme);
+        const toggle = $("themeToggle");
+        if (toggle) {
+          toggle.innerHTML = theme === "light" ? F3GZ_ICON_SUN : F3GZ_ICON_MOON;
+          toggle.setAttribute("aria-label", "Theme: " + F3GZ_THEME_NAMES[theme] + ". Tap to change.");
+          toggle.title = "Theme: " + F3GZ_THEME_NAMES[theme] + " — tap to change";
+        }
+      };
+      applyTheme(localStorage.getItem("f3gz_theme") || "red");
+      $("themeToggle").onclick = () => {
+        const current = document.body.dataset.theme || "red";
+        applyTheme(F3GZ_THEMES[(F3GZ_THEMES.indexOf(current) + 1) % F3GZ_THEMES.length]);
+      };
+      const adminNav = document.createElement("button");
+      adminNav.dataset.tab = "admin";
+      adminNav.className = "admin-nav hidden";
+      adminNav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6zM9 12l2 2 4-4"/></svg>';
+      adminNav.setAttribute('aria-label', 'Admin');
+      adminNav.title = 'Admin';
+      document.querySelector("nav").appendChild(adminNav);
+      adminNav.onclick = () => {
+        if (!isAdmin) return;
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        $("admin").classList.add("active");
+        loadAdmin()
+      };
+
+    </script>
+  </body>
+</html>
